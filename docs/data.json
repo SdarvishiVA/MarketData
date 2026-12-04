@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-03 15:40",
-  "data_through": "2026-12-01",
+  "last_updated": "2026-12-04 21:25",
+  "data_through": "2026-12-02",
   "window_days": 90,
   "leads_window_days": 45,
   "demo_window_days": 300,
@@ -11,65 +11,65 @@
   ],
   "city_freshness": {
     "Laval": "2026-03-31",
-    "Longueuil": "2026-12-01",
+    "Longueuil": "2026-12-02",
     "Montréal": "2026-11-30",
     "Québec": "2026-11-27"
   },
-  "total_permits": 5931,
-  "total_housing_units": 2139,
+  "total_permits": 5771,
+  "total_housing_units": 2132,
   "by_city": {
-    "Montréal": 4099,
-    "Québec": 1271,
-    "Longueuil": 561
+    "Montréal": 3993,
+    "Québec": 1221,
+    "Longueuil": 557
   },
   "by_type": {
-    "Transformation": 3737,
-    "Permis de construction": 962,
-    "Construction": 336,
-    "Certificat d'autorisation": 208,
-    "Abattage d'un arbre mort, malade ou dangereux": 173,
-    "Permis de lotissement": 98,
-    "Rénovation, réparation ou transformation d'un bâtiment principal - Résidentiel": 94,
+    "Transformation": 3636,
+    "Permis de construction": 918,
+    "Construction": 331,
+    "Certificat d'autorisation": 204,
+    "Abattage d'un arbre mort, malade ou dangereux": 172,
+    "Permis de lotissement": 96,
+    "Rénovation, réparation ou transformation d'un bâtiment principal - Résidentiel": 96,
     "Rénovation, réparation ou transformation d'un bâtiment principal - Non résidentiel": 40
   },
   "by_borough": {
-    "Rosemont - La Petite-Patrie": 551,
-    "Villeray - Saint-Michel - Parc-Extension": 395,
-    "Mercier - Hochelaga-Maisonneuve": 387,
-    "Ahuntsic - Cartierville": 331,
-    "La Cité-Limoilou": 315,
-    "Le Plateau-Mont-Royal": 314,
-    "Ville-Marie": 304,
-    "Longueuil": 300,
-    "Côte-des-Neiges - Notre-Dame-de-Grâce": 286,
-    "Le Sud-Ouest": 256,
-    "Beauport": 242,
-    "Verdun": 239,
-    "Sainte-Foy–Sillery–Cap-Rouge": 227,
-    "La Haute-Saint-Charles": 208,
-    "Saint-Hubert": 200,
-    "Charlesbourg": 172,
-    "Rivière-des-Prairies - Pointe-aux-Trembles": 164,
-    "Outremont": 123,
-    "LaSalle": 116,
-    "Anjou": 113
+    "Rosemont - La Petite-Patrie": 533,
+    "Villeray - Saint-Michel - Parc-Extension": 384,
+    "Mercier - Hochelaga-Maisonneuve": 379,
+    "Ahuntsic - Cartierville": 323,
+    "La Cité-Limoilou": 308,
+    "Ville-Marie": 302,
+    "Longueuil": 299,
+    "Le Plateau-Mont-Royal": 297,
+    "Côte-des-Neiges - Notre-Dame-de-Grâce": 280,
+    "Le Sud-Ouest": 253,
+    "Verdun": 234,
+    "Beauport": 228,
+    "Sainte-Foy–Sillery–Cap-Rouge": 222,
+    "Saint-Hubert": 198,
+    "La Haute-Saint-Charles": 196,
+    "Charlesbourg": 161,
+    "Rivière-des-Prairies - Pointe-aux-Trembles": 159,
+    "Outremont": 121,
+    "LaSalle": 113,
+    "Anjou": 111
   },
   "by_category": {
-    "Rénovation/Agrandissement": 836,
-    "1 Logement": 685,
-    "2 Logements": 642,
-    "Permis construction": 561,
-    "3 Logements": 504,
-    "5 à 11 Logements ": 303,
+    "Rénovation/Agrandissement": 796,
+    "1 Logement": 669,
+    "2 Logements": 625,
+    "Permis construction": 557,
+    "3 Logements": 490,
+    "5 à 11 Logements ": 292,
     "Commercial": 239,
-    "Mixte": 203,
-    "4 Logements": 149,
-    "Construction d'un bâtiment principal": 131,
-    "12 Logements +": 122,
-    "Multiplex": 107,
-    "Constructions et aménagements accessoires": 104,
-    "Démolition/Déplacement": 99,
-    "Lotissement": 98
+    "Mixte": 199,
+    "4 Logements": 146,
+    "Construction d'un bâtiment principal": 128,
+    "12 Logements +": 114,
+    "Multiplex": 106,
+    "Constructions et aménagements accessoires": 100,
+    "Démolition/Déplacement": 98,
+    "Lotissement": 96
   },
   "trend_weeks": [
     "2026-09-14",
@@ -140,7 +140,7 @@
       348,
       268,
       350,
-      58
+      64
     ]
   },
   "geo_points": [
@@ -453,16 +453,6 @@
       "nb_logements": 0.0,
       "city": "Longueuil",
       "work_class": "construction"
-    },
-    {
-      "lat": 45.50729103118099,
-      "lng": -73.42011949973006,
-      "borough": "Saint-Hubert",
-      "category": "Permis construction",
-      "address": "1540 rue de Chamonix",
-      "nb_logements": 0.0,
-      "city": "Longueuil",
-      "work_class": "demolition"
     },
     {
       "lat": 45.512400958829055,
@@ -825,6 +815,16 @@
       "work_class": "construction"
     },
     {
+      "lat": 45.506406652561935,
+      "lng": -73.41657589328179,
+      "borough": "Saint-Hubert",
+      "category": "Permis construction",
+      "address": "820 rue Martin",
+      "nb_logements": 0.0,
+      "city": "Longueuil",
+      "work_class": "transformation"
+    },
+    {
       "lat": 45.48061851472206,
       "lng": -73.47833284470396,
       "borough": "Greenfield Park",
@@ -873,6 +873,16 @@
       "nb_logements": 0.0,
       "city": "Longueuil",
       "work_class": "construction"
+    },
+    {
+      "lat": 45.45050621880064,
+      "lng": -73.35931663333167,
+      "borough": "Saint-Hubert",
+      "category": "Permis construction",
+      "address": "4010 rue La Fredière",
+      "nb_logements": 0.0,
+      "city": "Longueuil",
+      "work_class": "transformation"
     },
     {
       "lat": 45.487365245678305,
@@ -985,16 +995,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 45.48525848199833,
-      "lng": -73.4652187239007,
-      "borough": "Greenfield Park",
-      "category": "Permis construction",
-      "address": "100 avenue Auguste",
-      "nb_logements": 0.0,
-      "city": "Longueuil",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.49517906323009,
       "lng": -73.40727498026416,
       "borough": "Saint-Hubert",
@@ -1030,16 +1030,6 @@
       "borough": "Saint-Hubert",
       "category": "Permis construction",
       "address": "1722 place Mauriat",
-      "nb_logements": 0.0,
-      "city": "Longueuil",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.503988398644346,
-      "lng": -73.39733312178063,
-      "borough": "Saint-Hubert",
-      "category": "Permis construction",
-      "address": "1357 rue des Mélèzes",
       "nb_logements": 0.0,
       "city": "Longueuil",
       "work_class": "transformation"
@@ -1175,6 +1165,16 @@
       "work_class": "transformation"
     },
     {
+      "lat": 45.50020355505368,
+      "lng": -73.46103805644438,
+      "borough": "Saint-Hubert",
+      "category": "Permis construction",
+      "address": "1366 rue Nielsen",
+      "nb_logements": 0.0,
+      "city": "Longueuil",
+      "work_class": "transformation"
+    },
+    {
       "lat": 45.55286758577128,
       "lng": -73.48331297577596,
       "borough": "Longueuil",
@@ -1290,16 +1290,6 @@
       "borough": "Saint-Hubert",
       "category": "Permis construction",
       "address": "5995 avenue Jacques",
-      "nb_logements": 0.0,
-      "city": "Longueuil",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.50003775535227,
-      "lng": -73.4816523262459,
-      "borough": "Saint-Hubert",
-      "category": "Permis construction",
-      "address": "3030 Grande Allée",
       "nb_logements": 0.0,
       "city": "Longueuil",
       "work_class": "transformation"
@@ -1815,16 +1805,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 45.52298360033457,
-      "lng": -73.46715510811218,
-      "borough": "Longueuil",
-      "category": "Permis construction",
-      "address": "2592 chemin de Chambly",
-      "nb_logements": 0.0,
-      "city": "Longueuil",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.55167986769239,
       "lng": -73.4837615928175,
       "borough": "Longueuil",
@@ -1840,16 +1820,6 @@
       "borough": "Saint-Hubert",
       "category": "Permis construction",
       "address": "3145 montée Saint-Hubert",
-      "nb_logements": 0.0,
-      "city": "Longueuil",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.52298360033457,
-      "lng": -73.46715510811218,
-      "borough": "Longueuil",
-      "category": "Permis construction",
-      "address": "2592 chemin de Chambly",
       "nb_logements": 0.0,
       "city": "Longueuil",
       "work_class": "transformation"
@@ -2085,16 +2055,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 45.49927335101623,
-      "lng": -73.40805169396175,
-      "borough": "Saint-Hubert",
-      "category": "Permis construction",
-      "address": "5910 chemin de Chambly",
-      "nb_logements": 0.0,
-      "city": "Longueuil",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.52704221670824,
       "lng": -73.51236065629196,
       "borough": "Longueuil",
@@ -2110,16 +2070,6 @@
       "borough": "Longueuil",
       "category": "Permis construction",
       "address": "2405 rue du Havre",
-      "nb_logements": 0.0,
-      "city": "Longueuil",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.49927335101623,
-      "lng": -73.40805169396175,
-      "borough": "Saint-Hubert",
-      "category": "Permis construction",
-      "address": "5910 chemin de Chambly",
       "nb_logements": 0.0,
       "city": "Longueuil",
       "work_class": "transformation"
@@ -2275,6 +2225,16 @@
       "work_class": "transformation"
     },
     {
+      "lat": 45.53996139534455,
+      "lng": -73.44601603725273,
+      "borough": "Longueuil",
+      "category": "Permis construction",
+      "address": "2470 rue Asselin",
+      "nb_logements": 0.0,
+      "city": "Longueuil",
+      "work_class": "transformation"
+    },
+    {
       "lat": 45.544641447727244,
       "lng": -73.47445366373142,
       "borough": "Longueuil",
@@ -2400,16 +2360,6 @@
       "borough": "Longueuil",
       "category": "Permis construction",
       "address": "15 rue Lapointe",
-      "nb_logements": 0.0,
-      "city": "Longueuil",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.505972673923885,
-      "lng": -73.42669913548451,
-      "borough": "Saint-Hubert",
-      "category": "Permis construction",
-      "address": "5125 chemin de Chambly",
       "nb_logements": 0.0,
       "city": "Longueuil",
       "work_class": "transformation"
@@ -3180,16 +3130,6 @@
       "borough": "Longueuil",
       "category": "Permis construction",
       "address": "969 rue Verchères",
-      "nb_logements": 0.0,
-      "city": "Longueuil",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.52197719633659,
-      "lng": -73.50637643567171,
-      "borough": "Longueuil",
-      "category": "Permis construction",
-      "address": "881 rue Saint-Georges",
       "nb_logements": 0.0,
       "city": "Longueuil",
       "work_class": "transformation"
@@ -5585,6 +5525,16 @@
       "work_class": "transformation"
     },
     {
+      "lat": 45.469710558975805,
+      "lng": -73.41604174851774,
+      "borough": "Saint-Hubert",
+      "category": "Permis construction",
+      "address": "4905 rue Cornwall",
+      "nb_logements": 0.0,
+      "city": "Longueuil",
+      "work_class": "transformation"
+    },
+    {
       "lat": 45.54646640129225,
       "lng": -73.44431936597796,
       "borough": "Longueuil",
@@ -5750,6 +5700,16 @@
       "borough": "Greenfield Park",
       "category": "Permis construction",
       "address": "1800 #101 avenue Victoria",
+      "nb_logements": 0.0,
+      "city": "Longueuil",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.52968744864391,
+      "lng": -73.45090365526853,
+      "borough": "Longueuil",
+      "category": "Permis construction",
+      "address": "1107 rue Bizard",
       "nb_logements": 0.0,
       "city": "Longueuil",
       "work_class": "transformation"
@@ -5971,16 +5931,6 @@
       "category": "3 Logements",
       "address": " 5771  avenue Déom",
       "nb_logements": 3.0,
-      "city": "Montréal",
-      "work_class": "construction"
-    },
-    {
-      "lat": 45.61059931626248,
-      "lng": -73.56059727916201,
-      "borough": "Anjou",
-      "category": "Édifice public",
-      "address": " 8210  boulevard Métropolitain Est",
-      "nb_logements": 0.0,
       "city": "Montréal",
       "work_class": "construction"
     },
@@ -6321,16 +6271,6 @@
       "category": "Commercial",
       "address": " 1060  boulevard Saint-Laurent",
       "nb_logements": 4.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.53810695154803,
-      "lng": -73.60042114487969,
-      "borough": "Rosemont - La Petite-Patrie",
-      "category": "3 Logements",
-      "address": " 6376  rue De La Roche",
-      "nb_logements": -1.0,
       "city": "Montréal",
       "work_class": "transformation"
     },
@@ -7005,16 +6945,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 45.53360321572896,
-      "lng": -73.64424507010482,
-      "borough": "Villeray - Saint-Michel - Parc-Extension",
-      "category": "5 à 11 Logements ",
-      "address": " 8620  avenue De L'Épée",
-      "nb_logements": 1.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.5480485727738,
       "lng": -73.6123600742164,
       "borough": "Villeray - Saint-Michel - Parc-Extension",
@@ -7100,26 +7030,6 @@
       "borough": "Villeray - Saint-Michel - Parc-Extension",
       "category": "1 Logement",
       "address": " 2600  rue Villeray",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.553687479885454,
-      "lng": -73.58641780074119,
-      "borough": "Rosemont - La Petite-Patrie",
-      "category": "2 Logements",
-      "address": " 6455  9e Avenue",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.55373024392746,
-      "lng": -73.58656160460365,
-      "borough": "Rosemont - La Petite-Patrie",
-      "category": "2 Logements",
-      "address": " 6465  9e Avenue",
       "nb_logements": 0.0,
       "city": "Montréal",
       "work_class": "transformation"
@@ -7285,16 +7195,6 @@
       "work_class": "demolition"
     },
     {
-      "lat": 45.556780941756344,
-      "lng": -73.57227604011666,
-      "borough": "Rosemont - La Petite-Patrie",
-      "category": "3 Logements",
-      "address": " 5539  18e Avenue",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.579245356198804,
       "lng": -73.5759090715608,
       "borough": "Rosemont - La Petite-Patrie",
@@ -7390,16 +7290,6 @@
       "borough": "Villeray - Saint-Michel - Parc-Extension",
       "category": "1 Logement",
       "address": " 7376  1re Avenue",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.44660568723088,
-      "lng": -73.68688593025391,
-      "borough": "Lachine",
-      "category": "Bifamilial",
-      "address": "  945  25e Avenue",
       "nb_logements": 0.0,
       "city": "Montréal",
       "work_class": "transformation"
@@ -7815,16 +7705,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 45.57393850022894,
-      "lng": -73.56797124986845,
-      "borough": "Rosemont - La Petite-Patrie",
-      "category": "3 Logements",
-      "address": " 6383  42e Avenue",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.553625436737,
       "lng": -73.67280266219157,
       "borough": "Ahuntsic - Cartierville",
@@ -7955,16 +7835,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 45.5660616390283,
-      "lng": -73.62154320426934,
-      "borough": "Villeray - Saint-Michel - Parc-Extension",
-      "category": "Industriel",
-      "address": " 8660  8e Avenue",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.53452330598921,
       "lng": -73.59337379342736,
       "borough": "Rosemont - La Petite-Patrie",
@@ -8060,16 +7930,6 @@
       "borough": "Ville-Marie",
       "category": "1 Logement",
       "address": " 2069  avenue Marchand",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.52181707480155,
-      "lng": -73.58377480055732,
-      "borough": "Le Plateau-Mont-Royal",
-      "category": "5 à 11 Logements ",
-      "address": " 4453  avenue de l' Hôtel-de-Ville",
       "nb_logements": 0.0,
       "city": "Montréal",
       "work_class": "transformation"
@@ -8190,16 +8050,6 @@
       "borough": "Villeray - Saint-Michel - Parc-Extension",
       "category": "1 Logement",
       "address": " 7197  rue Fabre",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.54538677528051,
-      "lng": -73.63262389424983,
-      "borough": "Villeray - Saint-Michel - Parc-Extension",
-      "category": "2 Logements",
-      "address": " 8352  rue Saint-Gérard",
       "nb_logements": 0.0,
       "city": "Montréal",
       "work_class": "transformation"
@@ -8525,16 +8375,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 45.56576324856983,
-      "lng": -73.62086251036412,
-      "borough": "Villeray - Saint-Michel - Parc-Extension",
-      "category": "Industriel",
-      "address": " 8600  8e Avenue",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.63629532521002,
       "lng": -73.5906215951617,
       "borough": "Rivière-des-Prairies - Pointe-aux-Trembles",
@@ -8665,16 +8505,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 45.497749927535494,
-      "lng": -73.61859618877853,
-      "borough": "Côte-des-Neiges - Notre-Dame-de-Grâce",
-      "category": "Université",
-      "address": " 5255  avenue Decelles",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.53805035858318,
       "lng": -73.54499267217925,
       "borough": "Mercier - Hochelaga-Maisonneuve",
@@ -8773,26 +8603,6 @@
       "nb_logements": 223.0,
       "city": "Montréal",
       "work_class": "construction"
-    },
-    {
-      "lat": 45.51449483960578,
-      "lng": -73.61176184828633,
-      "borough": "Outremont",
-      "category": "unifamilial",
-      "address": "  533  avenue Rockland",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.50301223614742,
-      "lng": -73.56733613698798,
-      "borough": "Ville-Marie",
-      "category": "Mixte",
-      "address": " 1181  avenue Union",
-      "nb_logements": 5.0,
-      "city": "Montréal",
-      "work_class": "transformation"
     },
     {
       "lat": 45.55430229233452,
@@ -8965,16 +8775,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 45.57076134556046,
-      "lng": -73.56741656824495,
-      "borough": "Rosemont - La Petite-Patrie",
-      "category": "Mixte",
-      "address": " 5040  rue de Bellechasse",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.548258792956425,
       "lng": -73.59270055387663,
       "borough": "Rosemont - La Petite-Patrie",
@@ -9125,31 +8925,11 @@
       "work_class": "transformation"
     },
     {
-      "lat": 45.52740817769017,
-      "lng": -73.5734410183905,
-      "borough": "Le Plateau-Mont-Royal",
-      "category": "12 Logements +",
-      "address": " 4215  rue De Brébeuf",
-      "nb_logements": 1.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.56876136290317,
       "lng": -73.5639045234772,
       "borough": "Rosemont - La Petite-Patrie",
       "category": "1 Logement",
       "address": " 5633  rue Viau",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.52534333358921,
-      "lng": -73.57873106695942,
-      "borough": "Le Plateau-Mont-Royal",
-      "category": "2 Logements",
-      "address": " 4366  rue Saint-André",
       "nb_logements": 0.0,
       "city": "Montréal",
       "work_class": "transformation"
@@ -9190,16 +8970,6 @@
       "borough": "Le Plateau-Mont-Royal",
       "category": "Commercial",
       "address": " 3600  boulevard Saint-Laurent",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.50853632316099,
-      "lng": -73.57682329701372,
-      "borough": "Le Plateau-Mont-Royal",
-      "category": "2 Logements",
-      "address": " 3579  rue Aylmer",
       "nb_logements": 0.0,
       "city": "Montréal",
       "work_class": "transformation"
@@ -10525,16 +10295,6 @@
       "work_class": "construction"
     },
     {
-      "lat": 45.51840912354663,
-      "lng": -73.68869147591315,
-      "borough": "Saint-Laurent",
-      "category": "H4 Multifamiliale (12et+logs)",
-      "address": " 1471  rue Décarie",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.48295422151854,
       "lng": -73.86732389693793,
       "borough": "L'Île-Bizard - Sainte-Geneviève",
@@ -10785,16 +10545,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 45.4533275527585,
-      "lng": -73.5732745171541,
-      "borough": "Verdun",
-      "category": "Familiale",
-      "address": "  641  rue Argyle",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.60294360369328,
       "lng": -73.55441354377231,
       "borough": "Anjou",
@@ -10850,16 +10600,6 @@
       "borough": "Le Plateau-Mont-Royal",
       "category": "Commercial",
       "address": " 2700  rue Rachel Est",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.476004531671734,
-      "lng": -73.61465920484208,
-      "borough": "Côte-des-Neiges - Notre-Dame-de-Grâce",
-      "category": "1 Logement",
-      "address": " 3796  avenue Prud'homme",
       "nb_logements": 0.0,
       "city": "Montréal",
       "work_class": "transformation"
@@ -12165,16 +11905,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 45.54618643562889,
-      "lng": -73.5671231862095,
-      "borough": "Rosemont - La Petite-Patrie",
-      "category": "5 à 11 Logements ",
-      "address": " 4708  7e Avenue",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.45043604256972,
       "lng": -73.60007705277918,
       "borough": "Le Sud-Ouest",
@@ -12400,16 +12130,6 @@
       "borough": "Saint-Laurent",
       "category": "H1 Unifamiliale",
       "address": "  653  rue Buchanan",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.49348796456208,
-      "lng": -73.6260071209395,
-      "borough": "Côte-des-Neiges - Notre-Dame-de-Grâce",
-      "category": "2 Logements",
-      "address": " 4016  avenue Lacombe",
       "nb_logements": 0.0,
       "city": "Montréal",
       "work_class": "transformation"
@@ -13180,16 +12900,6 @@
       "borough": "L'Île-Bizard - Sainte-Geneviève",
       "category": "1 Logement",
       "address": "   57  rue de la Plage-Riviera",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.51908788686401,
-      "lng": -73.57935586840658,
-      "borough": "Le Plateau-Mont-Royal",
-      "category": "5 à 11 Logements ",
-      "address": " 4143  rue De Bullion",
       "nb_logements": 0.0,
       "city": "Montréal",
       "work_class": "transformation"
@@ -14165,16 +13875,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 45.59205344917332,
-      "lng": -73.51118807691805,
-      "borough": "Mercier - Hochelaga-Maisonneuve",
-      "category": "1 Logement",
-      "address": " 8184  rue La Fontaine",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.48443454252587,
       "lng": -73.62663755774395,
       "borough": "Côte-des-Neiges - Notre-Dame-de-Grâce",
@@ -14310,16 +14010,6 @@
       "borough": "Ahuntsic - Cartierville",
       "category": "Commercial",
       "address": "10400  rue Lajeunesse",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.546070332597374,
-      "lng": -73.6950602017685,
-      "borough": "Ahuntsic - Cartierville",
-      "category": "2 Logements",
-      "address": "12097  rue Poincaré",
       "nb_logements": 0.0,
       "city": "Montréal",
       "work_class": "transformation"
@@ -14840,16 +14530,6 @@
       "borough": "Ville-Marie",
       "category": "Commercial",
       "address": " 1171  rue Sainte-Catherine Ouest",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.5191662226164,
-      "lng": -73.59709797342359,
-      "borough": "Le Plateau-Mont-Royal",
-      "category": "3 Logements",
-      "address": "  390  rue Labadie",
       "nb_logements": 0.0,
       "city": "Montréal",
       "work_class": "transformation"
@@ -15530,16 +15210,6 @@
       "borough": "Montréal-Nord",
       "category": "Unifamiliale",
       "address": "10770  avenue de Bruxelles",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.54596447158118,
-      "lng": -73.6095154318099,
-      "borough": "Villeray - Saint-Michel - Parc-Extension",
-      "category": "Edifice gouvernemental",
-      "address": " 1365  rue Jean-Talon Est",
       "nb_logements": 0.0,
       "city": "Montréal",
       "work_class": "transformation"
@@ -16935,16 +16605,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 45.520893571086184,
-      "lng": -73.69751043119602,
-      "borough": "Saint-Laurent",
-      "category": "H1 Unifamiliale",
-      "address": " 1890  rue Saint-Cyr",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.46931072034913,
       "lng": -73.57044355539344,
       "borough": "Verdun",
@@ -17175,16 +16835,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 45.61812709433516,
-      "lng": -73.55227990533317,
-      "borough": "Anjou",
-      "category": "Unifamilial",
-      "address": " 9221  avenue Émile-Legault",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
       "lat": 45.5684265913016,
       "lng": -73.52257473788015,
       "borough": "Mercier - Hochelaga-Maisonneuve",
@@ -17200,16 +16850,6 @@
       "borough": "L'Île-Bizard - Sainte-Geneviève",
       "category": "1 Logement",
       "address": "  209  rue Saint-Raphaël",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.46662267003847,
-      "lng": -73.56852189719437,
-      "borough": "Verdun",
-      "category": "Multiplex",
-      "address": " 3740  rue Gertrude",
       "nb_logements": 0.0,
       "city": "Montréal",
       "work_class": "transformation"
@@ -17420,16 +17060,6 @@
       "borough": "Ahuntsic - Cartierville",
       "category": "2 Logements",
       "address": "  725  rue Fleury Est",
-      "nb_logements": 0.0,
-      "city": "Montréal",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 45.56021572487289,
-      "lng": -73.66958436611723,
-      "borough": "Ahuntsic - Cartierville",
-      "category": "1 Logement",
-      "address": "10897  avenue Péloquin",
       "nb_logements": 0.0,
       "city": "Montréal",
       "work_class": "transformation"
@@ -17750,6 +17380,336 @@
       "borough": "Rosemont - La Petite-Patrie",
       "category": "3 Logements",
       "address": " 4446  avenue Bourbonnière",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.43516417758257,
+      "lng": -73.6314934297047,
+      "borough": "LaSalle",
+      "category": "bi et trifamiliale (h2)",
+      "address": " 2204  rue Pauline",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.457488679194356,
+      "lng": -73.60250928488477,
+      "borough": "Le Sud-Ouest",
+      "category": "2 Logements",
+      "address": " 5962  rue Jogues",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.473092018148385,
+      "lng": -73.6219464082024,
+      "borough": "Côte-des-Neiges - Notre-Dame-de-Grâce",
+      "category": "1 Logement",
+      "address": " 4135  avenue Wilson",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.56679997940671,
+      "lng": -73.59812911715181,
+      "borough": "Villeray - Saint-Michel - Parc-Extension",
+      "category": "1 Logement",
+      "address": " 7559  19e Avenue",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.58254985846017,
+      "lng": -73.53972475860814,
+      "borough": "Mercier - Hochelaga-Maisonneuve",
+      "category": "4 Logements",
+      "address": " 3070  avenue Parkville",
+      "nb_logements": 1.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.51880300872431,
+      "lng": -73.62286440164179,
+      "borough": "Outremont",
+      "category": "Multifamilial",
+      "address": " 1080  avenue Rockland",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.51476258035959,
+      "lng": -73.62083695825662,
+      "borough": "Outremont",
+      "category": "unifamilial",
+      "address": "  815  avenue Pratt",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.52731007098682,
+      "lng": -73.59275040084447,
+      "borough": "Le Plateau-Mont-Royal",
+      "category": "1 Logement",
+      "address": " 5284  rue Drolet",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.495331734474256,
+      "lng": -73.64171516180687,
+      "borough": "Côte-des-Neiges - Notre-Dame-de-Grâce",
+      "category": "5 à 11 Logements ",
+      "address": " 4830  avenue Barclay",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.47455963352646,
+      "lng": -73.62636518711714,
+      "borough": "Côte-des-Neiges - Notre-Dame-de-Grâce",
+      "category": "2 Logements",
+      "address": " 4410  avenue Wilson",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.46296245328654,
+      "lng": -73.71038586254464,
+      "borough": "Lachine",
+      "category": "Recherche et développement",
+      "address": " 2111  32e Avenue",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.534089923127695,
+      "lng": -73.59393880110113,
+      "borough": "Rosemont - La Petite-Patrie",
+      "category": "5 à 11 Logements ",
+      "address": " 5680  avenue Christophe-Colomb",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.546581624786974,
+      "lng": -73.5618085508541,
+      "borough": "Rosemont - La Petite-Patrie",
+      "category": "5 à 11 Logements ",
+      "address": " 3100  rue William-Tremblay",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.55920891176216,
+      "lng": -73.54673996109614,
+      "borough": "Mercier - Hochelaga-Maisonneuve",
+      "category": "4 Logements",
+      "address": " 2636  rue Sicard",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.54496284809203,
+      "lng": -73.61836150881884,
+      "borough": "Villeray - Saint-Michel - Parc-Extension",
+      "category": "5 à 11 Logements ",
+      "address": " 7582  avenue Christophe-Colomb",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.544490766718596,
+      "lng": -73.62201108061372,
+      "borough": "Villeray - Saint-Michel - Parc-Extension",
+      "category": "Commercial",
+      "address": " 7734  rue Saint-Hubert",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.54386809962609,
+      "lng": -73.61689211228658,
+      "borough": "Villeray - Saint-Michel - Parc-Extension",
+      "category": "1 Logement",
+      "address": " 7459  rue Boyer",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.55243262643042,
+      "lng": -73.6006649335399,
+      "borough": "Villeray - Saint-Michel - Parc-Extension",
+      "category": "2 Logements",
+      "address": " 7039  avenue Louis-Hébert",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.564708488733395,
+      "lng": -73.5976689086729,
+      "borough": "Villeray - Saint-Michel - Parc-Extension",
+      "category": "5 à 11 Logements ",
+      "address": " 7390  avenue Léonard-De Vinci",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.56325585209639,
+      "lng": -73.5917065834153,
+      "borough": "Villeray - Saint-Michel - Parc-Extension",
+      "category": "2 Logements",
+      "address": " 7081  18e Avenue",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.54595138293782,
+      "lng": -73.62478729483756,
+      "borough": "Villeray - Saint-Michel - Parc-Extension",
+      "category": "4 Logements",
+      "address": " 8001  rue Saint-Hubert",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.430676083464306,
+      "lng": -73.66313141688346,
+      "borough": "LaSalle",
+      "category": "unifamiliale (h1)",
+      "address": "  241  rue du Fort-Rémy",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.53161398457083,
+      "lng": -73.62275020761558,
+      "borough": "Villeray - Saint-Michel - Parc-Extension",
+      "category": "Commercial",
+      "address": " 7250  rue du Mile End",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.55356742786947,
+      "lng": -73.58513287627034,
+      "borough": "Rosemont - La Petite-Patrie",
+      "category": "2 Logements",
+      "address": " 6320  10e Avenue",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.54327580841386,
+      "lng": -73.63367370240861,
+      "borough": "Villeray - Saint-Michel - Parc-Extension",
+      "category": "3 Logements",
+      "address": " 8365  rue Drolet",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.610559199424166,
+      "lng": -73.54450239108384,
+      "borough": "Mercier - Hochelaga-Maisonneuve",
+      "category": "5 à 11 Logements ",
+      "address": " 6550  boulevard Pierre-Bernard",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.54492634596803,
+      "lng": -73.55335218734058,
+      "borough": "Mercier - Hochelaga-Maisonneuve",
+      "category": "5 à 11 Logements ",
+      "address": " 2530  rue Davidson",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.59039619692821,
+      "lng": -73.515947995572,
+      "borough": "Mercier - Hochelaga-Maisonneuve",
+      "category": "1 Logement",
+      "address": " 1980  rue Honoré-Beaugrand",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.54744390081299,
+      "lng": -73.54538501149496,
+      "borough": "Mercier - Hochelaga-Maisonneuve",
+      "category": "5 à 11 Logements ",
+      "address": " 2112  avenue Valois",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.45299411168587,
+      "lng": -73.57985150020691,
+      "borough": "Verdun",
+      "category": "Familiale",
+      "address": " 1111  rue Woodland",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.46171495776811,
+      "lng": -73.56859322534955,
+      "borough": "Verdun",
+      "category": "Familiale",
+      "address": "  308  rue Galt",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.426592373988136,
+      "lng": -73.66129765014323,
+      "borough": "LaSalle",
+      "category": "unifamiliale (h1)",
+      "address": " 9717  boulevard LaSalle",
+      "nb_logements": 0.0,
+      "city": "Montréal",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 45.432668821885905,
+      "lng": -73.59111408790436,
+      "borough": "LaSalle",
+      "category": "unifamiliale (h1)",
+      "address": "   59  1re Avenue",
       "nb_logements": 0.0,
       "city": "Montréal",
       "work_class": "transformation"
@@ -18233,16 +18193,6 @@
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "transformation"
-    },
-    {
-      "lat": 46.773129327558706,
-      "lng": -71.37651462801595,
-      "borough": "Sainte-Foy–Sillery–Cap-Rouge",
-      "category": "Lotissement",
-      "address": "1966 Rue de Champigny Ouest Québec Québec G2G1A9",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "other"
     },
     {
       "lat": 46.861561410783146,
@@ -18945,16 +18895,6 @@
       "work_class": "construction"
     },
     {
-      "lat": 46.86574103812985,
-      "lng": -71.32906915979851,
-      "borough": "La Haute-Saint-Charles",
-      "category": "Rénovation/Agrandissement",
-      "address": "6125 Rue de l'Embellie Québec Québec G3E1C6",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
       "lat": 46.81473193331401,
       "lng": -71.22994966595456,
       "borough": "La Cité-Limoilou",
@@ -19013,26 +18953,6 @@
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "transformation"
-    },
-    {
-      "lat": 46.86481191395503,
-      "lng": -71.20600850164297,
-      "borough": "Beauport",
-      "category": "Rénovation/Agrandissement",
-      "address": "278 Rue du Jardin-des-Cascades Québec Québec G1E6J5",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.90127974839679,
-      "lng": -71.37692103094119,
-      "borough": "La Haute-Saint-Charles",
-      "category": "Constructions et aménagements accessoires",
-      "address": "1314 Avenue du Lac-Saint-Charles Québec Québec G3G0B6",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "construction"
     },
     {
       "lat": 46.84994744307879,
@@ -19143,16 +19063,6 @@
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "transformation"
-    },
-    {
-      "lat": 46.815053607564415,
-      "lng": -71.20737507706504,
-      "borough": "La Cité-Limoilou",
-      "category": "Constructions et aménagements accessoires",
-      "address": " Rue Saint-Flavien Québec Québec G1R4K1",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "construction"
     },
     {
       "lat": 46.81206171224263,
@@ -19545,16 +19455,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 46.80193915774999,
-      "lng": -71.21135625844312,
-      "borough": "La Cité-Limoilou",
-      "category": "Rénovation/Agrandissement",
-      "address": "521 Rue Champlain Québec Québec G1K4J4",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
       "lat": 46.902326090289556,
       "lng": -71.32187524715917,
       "borough": "Charlesbourg",
@@ -19590,16 +19490,6 @@
       "borough": "Sainte-Foy–Sillery–Cap-Rouge",
       "category": "Rénovation/Agrandissement",
       "address": "2375 Rue Adolphe-Chapleau Québec Québec G1T1M4",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.88150741080199,
-      "lng": -71.32716023421413,
-      "borough": "La Haute-Saint-Charles",
-      "category": "Rénovation/Agrandissement",
-      "address": "6672 Rue de Triton Québec Québec G3E0B4",
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "transformation"
@@ -19730,16 +19620,6 @@
       "borough": "La Cité-Limoilou",
       "category": "Rénovation/Agrandissement",
       "address": "13 Ruelle de l'Ancien-Chantier Québec Québec G1K6T4",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.80941164304694,
-      "lng": -71.39631303983647,
-      "borough": "Sainte-Foy–Sillery–Cap-Rouge",
-      "category": "Rénovation/Agrandissement",
-      "address": "2497 Avenue Notre-Dame Québec Québec G2G1A2",
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "transformation"
@@ -19880,16 +19760,6 @@
       "borough": "La Cité-Limoilou",
       "category": "Rénovation/Agrandissement",
       "address": "515 13e Rue Québec Québec G1J2L1",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.87106543317445,
-      "lng": -71.31675456150508,
-      "borough": "La Haute-Saint-Charles",
-      "category": "Rénovation/Agrandissement",
-      "address": "6857 Rue du Chénas Québec Québec G3E1Y6",
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "transformation"
@@ -20605,26 +20475,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 46.84913253939518,
-      "lng": -71.40409386126822,
-      "borough": "La Haute-Saint-Charles",
-      "category": "Construction d'un bâtiment principal",
-      "address": " Boulevard Pie-XI Sud Québec Québec G3K1J3",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "construction"
-    },
-    {
-      "lat": 46.80683962476803,
-      "lng": -71.21896786567281,
-      "borough": "La Cité-Limoilou",
-      "category": "Rénovation/Agrandissement",
-      "address": "550 Rue Jacques-Parizeau Québec Québec G1R2G1",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
       "lat": 46.82575181436329,
       "lng": -71.23005950737982,
       "borough": "La Cité-Limoilou",
@@ -21135,16 +20985,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 46.88330315962062,
-      "lng": -71.38652133798044,
-      "borough": "La Haute-Saint-Charles",
-      "category": "Rénovation/Agrandissement",
-      "address": "716 Rue des Caryers Québec Québec G3G2B3",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
       "lat": 46.804954730995455,
       "lng": -71.21827455063087,
       "borough": "La Cité-Limoilou",
@@ -21360,16 +21200,6 @@
       "borough": "La Cité-Limoilou",
       "category": "Rénovation/Agrandissement",
       "address": "1485 Rue Barrin Québec Québec G1S2G9",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.88428398335538,
-      "lng": -71.37597483441968,
-      "borough": "La Haute-Saint-Charles",
-      "category": "Rénovation/Agrandissement",
-      "address": "572 Rue des Merisiers Québec Québec G3G2G4",
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "transformation"
@@ -21655,16 +21485,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 46.90275393670203,
-      "lng": -71.32141755225588,
-      "borough": "Charlesbourg",
-      "category": "Construction d'un bâtiment principal",
-      "address": "327 Rue de la Hampe Québec Québec ",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "construction"
-    },
-    {
       "lat": 46.76847960508467,
       "lng": -71.3464427616262,
       "borough": "Sainte-Foy–Sillery–Cap-Rouge",
@@ -21683,16 +21503,6 @@
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "construction"
-    },
-    {
-      "lat": 46.81270039059019,
-      "lng": -71.23110152499103,
-      "borough": "La Cité-Limoilou",
-      "category": "Rénovation/Agrandissement",
-      "address": "361 Boulevard Langelier Québec Québec G1K5N6",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
     },
     {
       "lat": 46.90595949955224,
@@ -22020,16 +21830,6 @@
       "borough": "Sainte-Foy–Sillery–Cap-Rouge",
       "category": "Construction d'un bâtiment principal",
       "address": "4621 Rue Pauline-Roy-Rouillard Québec Québec G1X0H2",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "construction"
-    },
-    {
-      "lat": 46.9025794223846,
-      "lng": -71.32221268407272,
-      "borough": "Charlesbourg",
-      "category": "Construction d'un bâtiment principal",
-      "address": "391 Rue de la Hampe Québec Québec ",
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "construction"
@@ -22430,16 +22230,6 @@
       "borough": "La Haute-Saint-Charles",
       "category": "Construction d'un bâtiment principal",
       "address": "1360 Rue de L'industrie Québec Québec G3J1Y7",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "construction"
-    },
-    {
-      "lat": 46.865902487733,
-      "lng": -71.33161631028406,
-      "borough": "La Haute-Saint-Charles",
-      "category": "Constructions et aménagements accessoires",
-      "address": "1303 Rue Louis-Gauthier Québec Québec G3E1C4",
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "construction"
@@ -23365,26 +23155,6 @@
       "work_class": "construction"
     },
     {
-      "lat": 46.90257942181902,
-      "lng": -71.3222127628187,
-      "borough": "Charlesbourg",
-      "category": "Rénovation/Agrandissement",
-      "address": " Rue Dorval Québec Québec ",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.84913253939518,
-      "lng": -71.40409386126822,
-      "borough": "La Haute-Saint-Charles",
-      "category": "Rénovation/Agrandissement",
-      "address": " Boulevard Pie-XI Sud Québec Québec G3K1J3",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
       "lat": 46.8975336363026,
       "lng": -71.21579567131593,
       "borough": "Beauport",
@@ -23625,26 +23395,6 @@
       "work_class": "construction"
     },
     {
-      "lat": 46.871957274387036,
-      "lng": -71.2765080404528,
-      "borough": "Charlesbourg",
-      "category": "Rénovation/Agrandissement",
-      "address": " Rue de Lorraine Québec Québec G1G2K7",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.829236512643824,
-      "lng": -71.41378772808125,
-      "borough": "La Haute-Saint-Charles",
-      "category": "Rénovation/Agrandissement",
-      "address": " Route de l'Aéroport Québec Québec G3K1A9",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
       "lat": 46.859523892808866,
       "lng": -71.25232783491296,
       "borough": "Charlesbourg",
@@ -23835,26 +23585,6 @@
       "work_class": "demolition"
     },
     {
-      "lat": 46.852081673483866,
-      "lng": -71.42901962760513,
-      "borough": "La Haute-Saint-Charles",
-      "category": "Rénovation/Agrandissement",
-      "address": "1225 Rue de l'Embâcle Québec Québec G3K0X1",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.91964372794428,
-      "lng": -71.3418222891172,
-      "borough": "Charlesbourg",
-      "category": "Rénovation/Agrandissement",
-      "address": "1660 Côte du Frimas Québec Québec G2N0A6",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
       "lat": 46.89564918302816,
       "lng": -71.20195096251757,
       "borough": "Beauport",
@@ -24005,26 +23735,6 @@
       "work_class": "construction"
     },
     {
-      "lat": 46.89768573953408,
-      "lng": -71.21592894106017,
-      "borough": "Beauport",
-      "category": "Rénovation/Agrandissement",
-      "address": " Rue des Seigneuresses Québec Québec G1B0S9",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.91420467477609,
-      "lng": -71.20986032081488,
-      "borough": "Beauport",
-      "category": "Rénovation/Agrandissement",
-      "address": "649 Avenue du Rang-Saint-Ignace Québec Québec G1B0T5",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
       "lat": 46.82168191751392,
       "lng": -71.35165485492621,
       "borough": "Les Rivières",
@@ -24053,36 +23763,6 @@
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "other"
-    },
-    {
-      "lat": 46.7618828450286,
-      "lng": -71.32208077902824,
-      "borough": "Sainte-Foy–Sillery–Cap-Rouge",
-      "category": "Rénovation/Agrandissement",
-      "address": " Boulevard Pie-XII Québec Québec G1X3T4",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.76808429263362,
-      "lng": -71.27526272129406,
-      "borough": "Sainte-Foy–Sillery–Cap-Rouge",
-      "category": "Rénovation/Agrandissement",
-      "address": "1315 Rue Corrigan Québec Québec G1W3E8",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.902947212613896,
-      "lng": -71.32193771591015,
-      "borough": "Charlesbourg",
-      "category": "Rénovation/Agrandissement",
-      "address": "439 Rue de la Hampe Québec Québec G2N0L7",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
     },
     {
       "lat": 46.809984339604256,
@@ -24120,16 +23800,6 @@
       "borough": "La Cité-Limoilou",
       "category": "Rénovation/Agrandissement",
       "address": "7 Rue De Buade Québec Québec G1R3Z9",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.815561802798655,
-      "lng": -71.22677648764156,
-      "borough": "La Cité-Limoilou",
-      "category": "Rénovation/Agrandissement",
-      "address": "359 Rue des Commissaires Est Québec Québec G1K2P2",
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "transformation"
@@ -24300,26 +23970,6 @@
       "borough": "La Cité-Limoilou",
       "category": "Rénovation/Agrandissement",
       "address": "37 Rue Christophe-Colomb Est Québec Québec G1K3S3",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.90275393660785,
-      "lng": -71.32141756538026,
-      "borough": "Charlesbourg",
-      "category": "Rénovation/Agrandissement",
-      "address": " Rue Dorval Québec Québec ",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.77623204929834,
-      "lng": -71.30310182373915,
-      "borough": "Sainte-Foy–Sillery–Cap-Rouge",
-      "category": "Rénovation/Agrandissement",
-      "address": "855 Rue Isidore-Garon Québec Québec G1V3X3",
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "transformation"
@@ -24513,26 +24163,6 @@
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "other"
-    },
-    {
-      "lat": 46.91686196841987,
-      "lng": -71.21076194335498,
-      "borough": "Beauport",
-      "category": "Rénovation/Agrandissement",
-      "address": " Rue de la Mer-de-Glace Québec Québec G1B0T6",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.91659112518273,
-      "lng": -71.2109159119682,
-      "borough": "Beauport",
-      "category": "Rénovation/Agrandissement",
-      "address": " Rue de la Mer-de-Glace Québec Québec G1B0T6",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
     },
     {
       "lat": 46.92220583015142,
@@ -25145,16 +24775,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 46.84569853199355,
-      "lng": -71.29463044338702,
-      "borough": "Les Rivières",
-      "category": "Rénovation/Agrandissement",
-      "address": " Rue Émile-Fleury Québec Québec G2K1B9",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
       "lat": 46.90905647388422,
       "lng": -71.21023867570094,
       "borough": "Beauport",
@@ -25305,16 +24925,6 @@
       "work_class": "demolition"
     },
     {
-      "lat": 46.92513155768917,
-      "lng": -71.37539304306314,
-      "borough": "La Haute-Saint-Charles",
-      "category": "Rénovation/Agrandissement",
-      "address": "1731 Rue des Épinettes-Rouges Québec Québec G3G2L2",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
       "lat": 46.81452576415849,
       "lng": -71.24103312232909,
       "borough": "La Cité-Limoilou",
@@ -25400,26 +25010,6 @@
       "borough": "Sainte-Foy–Sillery–Cap-Rouge",
       "category": "Rénovation/Agrandissement",
       "address": "755 Carré d'Anjou Québec Québec G1X2X6",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.87707332865754,
-      "lng": -71.26490545511109,
-      "borough": "Charlesbourg",
-      "category": "Constructions et aménagements accessoires",
-      "address": "1824 Rue de Montauban Québec Québec G1G2K1",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "construction"
-    },
-    {
-      "lat": 46.91856989072618,
-      "lng": -71.21098147363516,
-      "borough": "Beauport",
-      "category": "Rénovation/Agrandissement",
-      "address": " Rue de la Mer-de-Glace Québec Québec G1B0T6",
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "transformation"
@@ -26155,16 +25745,6 @@
       "work_class": "construction"
     },
     {
-      "lat": 46.860873171384135,
-      "lng": -71.25916678881217,
-      "borough": "Charlesbourg",
-      "category": "Rénovation/Agrandissement",
-      "address": "370 75e Rue Est Québec Québec G1H1H6",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
       "lat": 46.77027194285196,
       "lng": -71.3498097081516,
       "borough": "Sainte-Foy–Sillery–Cap-Rouge",
@@ -26890,16 +26470,6 @@
       "borough": "La Cité-Limoilou",
       "category": "Rénovation/Agrandissement",
       "address": "10 Rue De L'Espinay Québec Québec G1L3L5",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.81337673676837,
-      "lng": -71.23785926685946,
-      "borough": "La Cité-Limoilou",
-      "category": "Rénovation/Agrandissement",
-      "address": "257 Rue De Jumonville Québec Québec G1K1G3",
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "transformation"
@@ -27795,16 +27365,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 46.91903912402951,
-      "lng": -71.21075134500994,
-      "borough": "Beauport",
-      "category": "Rénovation/Agrandissement",
-      "address": " Rue de la Mer-de-Glace Québec Québec G1B0T6",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
       "lat": 46.957794644385594,
       "lng": -71.24750243950302,
       "borough": "Beauport",
@@ -27995,16 +27555,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 46.86114809447841,
-      "lng": -71.18567056938748,
-      "borough": "Beauport",
-      "category": "Démolition/Déplacement",
-      "address": " Rue du Manège Québec Québec G1E5G7",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "demolition"
-    },
-    {
       "lat": 46.83388486441385,
       "lng": -71.40280248314255,
       "borough": "La Haute-Saint-Charles",
@@ -28070,36 +27620,6 @@
       "borough": "La Haute-Saint-Charles",
       "category": "Rénovation/Agrandissement",
       "address": "88 Boulevard des Étudiants Québec Québec G2A1N5",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.918133348885114,
-      "lng": -71.21029296260063,
-      "borough": "Beauport",
-      "category": "Rénovation/Agrandissement",
-      "address": " Rue de la Mer-de-Glace Québec Québec G1B0T6",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.916428716978,
-      "lng": -71.21099253873552,
-      "borough": "Beauport",
-      "category": "Rénovation/Agrandissement",
-      "address": " Rue de la Mer-de-Glace Québec Québec G1B0T6",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.9186407131025,
-      "lng": -71.21116622588177,
-      "borough": "Beauport",
-      "category": "Rénovation/Agrandissement",
-      "address": "6814 Rue de la Mer-de-Glace Québec Québec G1B0T6",
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "transformation"
@@ -29335,36 +28855,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 46.883627813669726,
-      "lng": -71.30226265092674,
-      "borough": "Charlesbourg",
-      "category": "Rénovation/Agrandissement",
-      "address": "7730 Rue du Daim Québec Québec G1G0K5",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.917629193527276,
-      "lng": -71.21035194729103,
-      "borough": "Beauport",
-      "category": "Rénovation/Agrandissement",
-      "address": " Rue de la Mer-de-Glace Québec Québec G1B0T6",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
-      "lat": 46.91704540966029,
-      "lng": -71.21164403090478,
-      "borough": "Beauport",
-      "category": "Rénovation/Agrandissement",
-      "address": " Rue de la Mer-de-Glace Québec Québec G1B0T6",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
       "lat": 46.84699398982439,
       "lng": -71.37009728575998,
       "borough": "La Haute-Saint-Charles",
@@ -29423,16 +28913,6 @@
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "construction"
-    },
-    {
-      "lat": 46.88369278487933,
-      "lng": -71.15495253383918,
-      "borough": "Beauport",
-      "category": "Rénovation/Agrandissement",
-      "address": " Rue Maurice-Champagne Québec Québec G1C2P4",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
     },
     {
       "lat": 46.887190828283735,
@@ -29665,16 +29145,6 @@
       "work_class": "transformation"
     },
     {
-      "lat": 46.90306908460485,
-      "lng": -71.32244258903465,
-      "borough": "Charlesbourg",
-      "category": "Rénovation/Agrandissement",
-      "address": " Rue Dorval Québec Québec ",
-      "nb_logements": 0.0,
-      "city": "Québec",
-      "work_class": "transformation"
-    },
-    {
       "lat": 46.902947212613896,
       "lng": -71.32193771591015,
       "borough": "Charlesbourg",
@@ -29750,6 +29220,496 @@
       "borough": "Sainte-Foy–Sillery–Cap-Rouge",
       "category": "Rénovation/Agrandissement",
       "address": "722 Rue de l'Alsace Québec Québec G1X2S4",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.870219570361535,
+      "lng": -71.45294480201645,
+      "borough": "La Haute-Saint-Charles",
+      "category": "Démolition/Déplacement",
+      "address": " Rue de la Méduse Québec Québec G3J1N7",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "demolition"
+    },
+    {
+      "lat": 46.870219570361535,
+      "lng": -71.45294480201645,
+      "borough": "La Haute-Saint-Charles",
+      "category": "Construction d'un bâtiment principal",
+      "address": " Rue de la Méduse Québec Québec G3J1N7",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "construction"
+    },
+    {
+      "lat": 46.79905356138019,
+      "lng": -71.24769845734718,
+      "borough": "La Cité-Limoilou",
+      "category": "Démolition/Déplacement",
+      "address": " Avenue Joffre Québec Québec G1S3L4",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "demolition"
+    },
+    {
+      "lat": 46.81527274561183,
+      "lng": -71.20830836926274,
+      "borough": "La Cité-Limoilou",
+      "category": "Rénovation/Agrandissement",
+      "address": "24 Rue Couillard Québec Québec G1R3T3",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.90404296817251,
+      "lng": -71.35654182143199,
+      "borough": "La Haute-Saint-Charles",
+      "category": "Rénovation/Agrandissement",
+      "address": " Rue Beaurivage Québec Québec G3G2J9",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.90401383411838,
+      "lng": -71.31113809656549,
+      "borough": "Charlesbourg",
+      "category": "Constructions et aménagements accessoires",
+      "address": "25 Rue des Travois Québec Québec G2M1C2",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "construction"
+    },
+    {
+      "lat": 46.86596047260139,
+      "lng": -71.1872796304981,
+      "borough": "Beauport",
+      "category": "Constructions et aménagements accessoires",
+      "address": "43 Rue Doyon Québec Québec G1E5G1",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "construction"
+    },
+    {
+      "lat": 46.88939815512718,
+      "lng": -71.28485633450028,
+      "borough": "Charlesbourg",
+      "category": "Rénovation/Agrandissement",
+      "address": "7653 Avenue des Verveines Québec Québec G1G5M6",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.78061104794509,
+      "lng": -71.29440565407144,
+      "borough": "Sainte-Foy–Sillery–Cap-Rouge",
+      "category": "Démolition/Déplacement",
+      "address": "837 Rue John-West Québec Québec G1V3C9",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "demolition"
+    },
+    {
+      "lat": 46.75253186290352,
+      "lng": -71.3399232568677,
+      "borough": "Sainte-Foy–Sillery–Cap-Rouge",
+      "category": "Rénovation/Agrandissement",
+      "address": "4079 Chemin Sainte-Foy Québec Québec G1Y1T9",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.89996299766502,
+      "lng": -71.19530033293404,
+      "borough": "Beauport",
+      "category": "Rénovation/Agrandissement",
+      "address": "37 Rue Pierre-Parent Québec Québec G1B1T9",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.81437681659862,
+      "lng": -71.20333008754884,
+      "borough": "La Cité-Limoilou",
+      "category": "Rénovation/Agrandissement",
+      "address": " Rue du Sault-au-Matelot Québec Québec G1K3Y7",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.772733610859326,
+      "lng": -71.32068767743897,
+      "borough": "Sainte-Foy–Sillery–Cap-Rouge",
+      "category": "Rénovation/Agrandissement",
+      "address": "751 Rue des Mélèzes Québec Québec G1X3C8",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.84756176004314,
+      "lng": -71.4535405271096,
+      "borough": "La Haute-Saint-Charles",
+      "category": "Constructions et aménagements accessoires",
+      "address": "1241 Rue Gaudar Québec Québec G3J0B7",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "construction"
+    },
+    {
+      "lat": 46.87684469860667,
+      "lng": -71.18749730979691,
+      "borough": "Beauport",
+      "category": "Rénovation/Agrandissement",
+      "address": "234 Avenue des Vents Québec Québec G1E1A1",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.853238967853635,
+      "lng": -71.27073041737412,
+      "borough": "Charlesbourg",
+      "category": "Rénovation/Agrandissement",
+      "address": "7015 Avenue du Verdon Québec Québec G1H5Y8",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.85515052592454,
+      "lng": -71.24008366747248,
+      "borough": "Charlesbourg",
+      "category": "Constructions et aménagements accessoires",
+      "address": "1030 Rue François-Blondeau Québec Québec G1H2H2",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "construction"
+    },
+    {
+      "lat": 46.91831268868597,
+      "lng": -71.21038723975809,
+      "borough": "Beauport",
+      "category": "Rénovation/Agrandissement",
+      "address": " Rue de la Mer-de-Glace Québec Québec G1B0T6",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.91793528495072,
+      "lng": -71.21031660415525,
+      "borough": "Beauport",
+      "category": "Rénovation/Agrandissement",
+      "address": " Rue de la Mer-de-Glace Québec Québec G1B0T6",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.84920742636192,
+      "lng": -71.32009471819065,
+      "borough": "Les Rivières",
+      "category": "Rénovation/Agrandissement",
+      "address": "9310 Rue Marie-Parent Québec Québec G2K1J9",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.79211059259502,
+      "lng": -71.23624557380688,
+      "borough": "La Cité-Limoilou",
+      "category": "Rénovation/Agrandissement",
+      "address": "1279 Avenue de Mérici Québec Québec G1S3H8",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.80603813964563,
+      "lng": -71.22480078819845,
+      "borough": "La Cité-Limoilou",
+      "category": "Rénovation/Agrandissement",
+      "address": "89 Rue Crémazie Est Québec Québec G1R1Y1",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.85843027342694,
+      "lng": -71.18281624912723,
+      "borough": "Beauport",
+      "category": "Rénovation/Agrandissement",
+      "address": "773 Boulevard des Chutes Québec Québec G1E2C2",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.86127243187994,
+      "lng": -71.43277187194579,
+      "borough": "La Haute-Saint-Charles",
+      "category": "Rénovation/Agrandissement",
+      "address": "1310 Rue d'Érié Québec Québec G3J0E9",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.84127763037228,
+      "lng": -71.25667498183492,
+      "borough": "Charlesbourg",
+      "category": "Rénovation/Agrandissement",
+      "address": "360 45e Rue Ouest Québec Québec G1H5J9",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.81584939574384,
+      "lng": -71.22540437637588,
+      "borough": "La Cité-Limoilou",
+      "category": "Rénovation/Agrandissement",
+      "address": " Rue de la Reine (Bloc) Québec Québec ",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.871957274387036,
+      "lng": -71.2765080404528,
+      "borough": "Charlesbourg",
+      "category": "Lotissement",
+      "address": " Rue de Lorraine Québec Québec G1G2K7",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "other"
+    },
+    {
+      "lat": 46.81193091888373,
+      "lng": -71.21907502478096,
+      "borough": "La Cité-Limoilou",
+      "category": "Rénovation/Agrandissement",
+      "address": "733 Rue Saint-Olivier Québec Québec G1R1H4",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.89069428359391,
+      "lng": -71.21758123757806,
+      "borough": "Beauport",
+      "category": "Constructions et aménagements accessoires",
+      "address": "81 Rue Dubeau Québec Québec G1B1T6",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "construction"
+    },
+    {
+      "lat": 46.86076314523293,
+      "lng": -71.35152508863061,
+      "borough": "La Haute-Saint-Charles",
+      "category": "Rénovation/Agrandissement",
+      "address": "8 Rue Pierre-Curie Québec Québec G2A2H1",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.83787770118231,
+      "lng": -71.40300046190026,
+      "borough": "La Haute-Saint-Charles",
+      "category": "Lotissement",
+      "address": "1618 Rue Aladin Québec Québec G3K1G3",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "other"
+    },
+    {
+      "lat": 46.88583357367955,
+      "lng": -71.32105954334524,
+      "borough": "La Haute-Saint-Charles",
+      "category": "Lotissement",
+      "address": "605 Rue de l'Argon Québec Québec ",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "other"
+    },
+    {
+      "lat": 46.836625465638896,
+      "lng": -71.2177263536339,
+      "borough": "La Cité-Limoilou",
+      "category": "Rénovation/Agrandissement",
+      "address": "1401 Avenue Bardy Québec Québec G1J4R6",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.85283306349993,
+      "lng": -71.26418090757566,
+      "borough": "Charlesbourg",
+      "category": "Démolition/Déplacement",
+      "address": "6595 3e Avenue Ouest Québec Québec G1H6H3",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "demolition"
+    },
+    {
+      "lat": 46.88969731030774,
+      "lng": -71.2115577868848,
+      "borough": "Beauport",
+      "category": "Lotissement",
+      "address": "453 Rue Seigneuriale Québec Québec G1C3R2",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "other"
+    },
+    {
+      "lat": 46.81222899683572,
+      "lng": -71.261993788567,
+      "borough": "Les Rivières",
+      "category": "Rénovation/Agrandissement",
+      "address": " Boulevard Pierre-Bertrand Québec Québec G1M2C5",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.853347274157386,
+      "lng": -71.34462803584665,
+      "borough": "Les Rivières",
+      "category": "Rénovation/Agrandissement",
+      "address": "10220 Rue du Caire Québec Québec G2B0K5",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.790265288032295,
+      "lng": -71.26385808049518,
+      "borough": "Sainte-Foy–Sillery–Cap-Rouge",
+      "category": "Rénovation/Agrandissement",
+      "address": "821 Rue Pierre-Maufay Québec Québec G1V2M7",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.87399968734323,
+      "lng": -71.26713132980393,
+      "borough": "Charlesbourg",
+      "category": "Rénovation/Agrandissement",
+      "address": "805 Avenue de Gironde Québec Québec G1G3H9",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.80539111330025,
+      "lng": -71.23456625661267,
+      "borough": "La Cité-Limoilou",
+      "category": "Rénovation/Agrandissement",
+      "address": " Rue Jeanne-d'Arc Québec Québec G1S2R7",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.830963417326394,
+      "lng": -71.24222904315518,
+      "borough": "La Cité-Limoilou",
+      "category": "Rénovation/Agrandissement",
+      "address": "2120 Avenue de la Normandie Québec Québec G1L3Y9",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.863274392819434,
+      "lng": -71.27006083167774,
+      "borough": "Charlesbourg",
+      "category": "Rénovation/Agrandissement",
+      "address": "8216 Le Trait-Carré Est Québec Québec G1G2Z4",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.77045343263645,
+      "lng": -71.38054333646207,
+      "borough": "Sainte-Foy–Sillery–Cap-Rouge",
+      "category": "Démolition/Déplacement",
+      "address": "2034 Rue de Champigny Ouest Québec Québec G2G1B2",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "demolition"
+    },
+    {
+      "lat": 46.88097529469117,
+      "lng": -71.27993139024107,
+      "borough": "Charlesbourg",
+      "category": "Rénovation/Agrandissement",
+      "address": "3473 Avenue des Platanes Québec Québec G1G3P9",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.85606933743036,
+      "lng": -71.32915634286348,
+      "borough": "Les Rivières",
+      "category": "Rénovation/Agrandissement",
+      "address": "1941 Place Michel-Valcourt Québec Québec G2B1Y2",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.89726830160137,
+      "lng": -71.2349538445295,
+      "borough": "Beauport",
+      "category": "Lotissement",
+      "address": " Avenue Sainte-Thérèse Québec Québec ",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "other"
+    },
+    {
+      "lat": 46.89385053153784,
+      "lng": -71.36009350601282,
+      "borough": "La Haute-Saint-Charles",
+      "category": "Rénovation/Agrandissement",
+      "address": "1095 Avenue du Lac-Saint-Charles Québec Québec G3G2S2",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.851682576722574,
+      "lng": -71.24075725940291,
+      "borough": "Charlesbourg",
+      "category": "Rénovation/Agrandissement",
+      "address": "903 Rue de l'Oise Québec Québec G1H2N3",
+      "nb_logements": 0.0,
+      "city": "Québec",
+      "work_class": "transformation"
+    },
+    {
+      "lat": 46.81016869730347,
+      "lng": -71.20589587714088,
+      "borough": "La Cité-Limoilou",
+      "category": "Rénovation/Agrandissement",
+      "address": "15 Avenue Sainte-Geneviève Québec Québec G1R4A8",
       "nb_logements": 0.0,
       "city": "Québec",
       "work_class": "transformation"
