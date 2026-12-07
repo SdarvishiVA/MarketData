@@ -183,6 +183,15 @@
   .btn.unclaim{border-color:var(--line-2);color:var(--ink-3);padding:5px 10px;font-size:11.5px}
   tr.lead.taken td{background:var(--surface-2)}
   .btn.unclaim:hover{border-color:var(--rust);color:var(--rust);background:var(--rust-soft)}
+  /* Marking a lead contacted is what stops it expiring, so it reads as an
+     action to take rather than as a second claim button. */
+  .btn.contacted{border-color:var(--blue,#1D5FA8);color:var(--blue,#1D5FA8);
+    padding:5px 10px;font-size:11.5px;font-weight:600}
+  .btn.contacted:hover{background:var(--blue,#1D5FA8);color:#fff}
+  .btn.contacted:disabled{opacity:.55;cursor:default;background:transparent}
+  .claimed.held::before{background:var(--blue,#1D5FA8)}
+  .expiry{font-size:11px;color:var(--ink-3);white-space:nowrap;align-self:center}
+  .expiry.soon{color:var(--rust);font-weight:600}
 
   #toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,14px);z-index:2000;
     max-width:min(520px,calc(100vw - 32px));background:var(--ink);color:#fff;font-size:13px;
@@ -337,6 +346,11 @@ const HUB_API='https://va-capital-hub.vercel.app/api/permits';
 const CLAIM_URL=HUB_API+'/claim';
 const CLAIMS_URL=HUB_API+'/claims';
 const UNCLAIM_URL=HUB_API+'/unclaim';
+/* An unworked claim releases itself after a set number of days. Marking it
+   contacted clears the deadline for good, so a lead a broker is actually
+   working never falls back into the pool. The Hub owns both the countdown
+   and the sweep: it is the only side that can see every broker's claims. */
+const CONTACTED_URL=HUB_API+'/contacted';
 const CLAIM_STORE='vacap.permit.claims.v1';
 
 /* CARTO now requires an API key on their raster basemaps (and is retiring
@@ -346,22 +360,28 @@ const CLAIM_STORE='vacap.permit.claims.v1';
    light cartography. Left empty, the map falls back to OpenStreetMap. */
 const CARTO_KEY='';
 
-/* permitId -> {by, mine}. Seeded from this browser's own claims so the page
-   renders instantly, then replaced by the Hub's authoritative list. If the
-   Hub cannot be reached we keep showing just our own, which is the old
-   behaviour rather than a blank slate. */
+/* permitId -> {by, mine, contactedAt, expiresAt}. Seeded from this browser's
+   own claims so the page renders instantly, then replaced by the Hub's
+   authoritative list. If the Hub cannot be reached we keep showing just our
+   own, which is the old behaviour rather than a blank slate. */
 let claimed=loadClaims(),claiming=new Set(),claimsLive=false;
 
 function loadClaims(){
   try{
     const raw=JSON.parse(localStorage.getItem(CLAIM_STORE)||'{}');
-    return new Map(Object.entries(raw).map(([id,by])=>[id,{by,mine:true}]));
+    /* Older builds stored a bare broker name per permit. Read both shapes so
+       an existing cache does not wipe itself on first load. */
+    return new Map(Object.entries(raw).map(([id,v])=>typeof v==='string'
+      ?[id,{by:v,mine:true,contactedAt:null,expiresAt:null}]
+      :[id,{by:v.by,mine:true,contactedAt:v.contactedAt||null,expiresAt:v.expiresAt||null}]));
   }catch(e){return new Map()}
 }
 function saveClaims(){
   try{
     const mine={};
-    claimed.forEach((v,k)=>{if(v.mine)mine[k]=v.by});
+    claimed.forEach((v,k)=>{
+      if(v.mine)mine[k]={by:v.by,contactedAt:v.contactedAt||null,expiresAt:v.expiresAt||null};
+    });
     localStorage.setItem(CLAIM_STORE,JSON.stringify(mine));
   }catch(e){}
 }
@@ -376,8 +396,12 @@ async function fetchClaims(){
     if(!res.ok)throw new Error('HTTP '+res.status);
     const data=await res.json();
     if(!Array.isArray(data.claims))throw new Error('unexpected response shape');
+    /* contactedAt and expiresAt are absent until the Hub ships its side.
+       Missing simply means no deadline is known, and the row renders as it
+       always did. */
     claimed=new Map(data.claims.map(c=>
-      [c.permitId,{by:c.claimedBy||'another broker',mine:!!c.mine}]));
+      [c.permitId,{by:c.claimedBy||'another broker',mine:!!c.mine,
+        contactedAt:c.contactedAt||null,expiresAt:c.expiresAt||null}]));
     claimsLive=true;
     saveClaims();
     apply();
@@ -454,7 +478,8 @@ async function claimLead(l,btn){
   if(res.status===409){
     /* Someone beat us to it by a second. Show the truth rather than an
        error, so nobody phones a developer another broker already has. */
-    claimed.set(id,{by:data.claimedBy||'another broker',mine:false});
+    claimed.set(id,{by:data.claimedBy||'another broker',mine:false,
+      contactedAt:null,expiresAt:null});
     saveClaims();
     toast(`Already claimed by ${data.claimedBy||'another broker'}.`,true);
     apply();
@@ -467,7 +492,8 @@ async function claimLead(l,btn){
   }
 
   /* tracker:"none" still comes back ok:true — the claim is recorded */
-  claimed.set(id,{by:data.claimedBy||'you',mine:true});
+  claimed.set(id,{by:data.claimedBy||'you',mine:true,
+    contactedAt:data.contactedAt||null,expiresAt:data.expiresAt||null});
   saveClaims();
   toast(data.message||'Lead claimed.');
   apply();
@@ -504,7 +530,8 @@ async function unclaimLead(l,btn){
   }
   if(res.status===403){
     /* Not ours after all, most likely our view was stale. */
-    claimed.set(id,{by:data.claimedBy||'another broker',mine:false});
+    claimed.set(id,{by:data.claimedBy||'another broker',mine:false,
+      contactedAt:null,expiresAt:null});
     saveClaims();
     toast(`That lead belongs to ${data.claimedBy||'another broker'}.`,true);
     apply();
@@ -521,6 +548,77 @@ async function unclaimLead(l,btn){
   saveClaims();
   toast(data.message||'Lead released.');
   apply();
+}
+
+/* Marks a claim as worked so the Hub stops counting down on it. Contacting
+   someone is a thing that happened, not a thing that unhappens, so there is
+   no button to undo it: a broker who is done with the lead unclaims it. */
+async function contactedLead(l,btn){
+  const id=l.id_permis,held=claimed.get(id);
+  if(!HUB_TOKEN||claiming.has(id))return;
+  if(!held||!held.mine||held.contactedAt)return;
+  claiming.add(id);
+  if(btn){btn.disabled=true;btn.textContent='Saving…'}
+
+  let res,data;
+  try{
+    res=await fetch(CONTACTED_URL,{
+      method:'POST',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({token:HUB_TOKEN,permitId:id})
+    });
+    data=await res.json().catch(()=>({}));
+  }catch(err){
+    console.error('Contacted request failed:',err);
+    claiming.delete(id);
+    if(btn){btn.disabled=false;btn.textContent='Mark contacted'}
+    toast('Could not reach the Hub. Check your connection and try again.',true);
+    return;
+  }
+
+  claiming.delete(id);
+
+  if(res.status===401){
+    if(btn){btn.disabled=false;btn.textContent='Mark contacted'}
+    toast('Your session expired. Reload this tool from the Hub and try again.',true);
+    return;
+  }
+  if(res.status===403){
+    claimed.set(id,{by:data.claimedBy||'another broker',mine:false,
+      contactedAt:null,expiresAt:null});
+    saveClaims();
+    toast(`That lead belongs to ${data.claimedBy||'another broker'}.`,true);
+    apply();
+    return;
+  }
+  if(res.status===404){
+    /* The claim lapsed out from under us while the row was on screen. */
+    claimed.delete(id);
+    saveClaims();
+    toast('That claim has already been released. Claim it again to keep it.',true);
+    apply();
+    return;
+  }
+  if(!res.ok){
+    if(btn){btn.disabled=false;btn.textContent='Mark contacted'}
+    toast(data.message||'Could not mark the lead contacted.',true);
+    return;
+  }
+
+  claimed.set(id,{...held,contactedAt:data.contactedAt||new Date().toISOString(),
+    expiresAt:data.expiresAt||null});
+  saveClaims();
+  toast(data.message||'Marked contacted. This lead will not expire.');
+  apply();
+}
+
+/* Whole days left, rounded up: a deadline later today still reads as 1 day
+   rather than as 0. */
+function daysLeft(iso){
+  if(!iso)return null;
+  const t=Date.parse(iso);
+  if(isNaN(t))return null;
+  return Math.ceil((t-Date.now())/86400000);
 }
 
 
@@ -687,8 +785,18 @@ function renderLeads(leads){
     byId.set(l.id_permis,l);
     let claimBtn='';
     if(held&&held.mine){
-      claimBtn=`<span class="claimed" title="Claimed by you${claimsLive?'':' (on this device)'}">Claimed by you</span>`+
-        `<button class="btn unclaim" data-unclaim="${esc(l.id_permis)}"
+      const done=!!held.contactedAt,left=done?null:daysLeft(held.expiresAt);
+      claimBtn=`<span class="claimed${done?' held':''}" title="Claimed by you${claimsLive?'':' (on this device)'}">`+
+        `${done?'Claimed, contacted':'Claimed by you'}</span>`;
+      if(!done){
+        /* Only shown once the Hub actually reports a deadline. */
+        if(left!==null)claimBtn+=`<span class="expiry${left<=2?' soon':''}"
+           title="Releases automatically unless you mark it contacted">${
+             left<=0?'expires today':left+'d left'}</span>`;
+        claimBtn+=`<button class="btn contacted" data-contacted="${esc(l.id_permis)}"
+           title="Stops this lead expiring">Mark contacted</button>`;
+      }
+      claimBtn+=`<button class="btn unclaim" data-unclaim="${esc(l.id_permis)}"
            title="Give this lead back">Unclaim</button>`;
     }else if(held){
       claimBtn=`<span class="claimed other" title="Claimed by ${esc(held.by)}">Claimed by ${esc(held.by)}</span>`;
@@ -731,6 +839,11 @@ function renderLeads(leads){
     e.stopPropagation();
     const l=byId.get(b.dataset.unclaim);
     if(l)unclaimLead(l,b);
+  }));
+  tb.querySelectorAll('.contacted').forEach(b=>b.addEventListener('click',e=>{
+    e.stopPropagation();
+    const l=byId.get(b.dataset.contacted);
+    if(l)contactedLead(l,b);
   }));
 }
 
