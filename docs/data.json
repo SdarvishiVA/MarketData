@@ -1,5 +1,5 @@
 {
-  "last_updated": "2026-12-12 06:24",
+  "last_updated": "2026-12-13 05:05",
   "data_through": "2026-12-10",
   "window_days": 90,
   "leads_window_days": 45,
@@ -12,7 +12,7 @@
   "city_freshness": {
     "Laval": "2026-03-31",
     "Longueuil": "2026-12-10",
-    "Montréal": "2026-12-07",
+    "Montréal": "2026-12-10",
     "Québec": "2026-12-04"
   },
   "total_permits": 5533,
