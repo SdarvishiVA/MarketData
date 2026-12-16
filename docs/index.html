@@ -1207,8 +1207,31 @@ function drawLegend(){
   $('nomPrev').addEventListener('click',()=>{if(nomPage>0){nomPage--;draw();$('nominis').scrollIntoView({block:'start'})}});
   $('nomNext').addEventListener('click',()=>{nomPage++;draw();$('nominis').scrollIntoView({block:'start'})});
 
+  /* Opened from the Hub: the broker is already signed in there, so ask the
+     Hub for the key instead of the password. The Hub checks the token and
+     only answers for a signed-in broker, which keeps the key out of this
+     public page. Any failure falls back to the password form. */
+  const NOM_KEY_URL='https://va-capital-hub.vercel.app/api/nominis/key';
+  async function hubUnlock(){
+    try{
+      const res=await fetch(NOM_KEY_URL,{headers:{'X-Hub-Token':HUB_TOKEN}});
+      if(!res.ok)throw new Error('HTTP '+res.status);
+      const data=await res.json();
+      if(!data||typeof data.password!=='string'||!data.password)throw new Error('no key in response');
+      $('nomLock').hidden=true;
+      await unlock(data.password,true);
+      if($('nomBody').hidden)$('nomLock').hidden=false;
+    }catch(err){
+      console.warn('Hub key unavailable, showing the password form.',err);
+      $('nomLock').hidden=false;
+    }
+  }
+
   /* Same tab, same session: no need to type the password again. */
-  try{const saved=sessionStorage.getItem(NOM_KEY);if(saved)unlock(saved,true)}catch(_){}
+  let saved=null;
+  try{saved=sessionStorage.getItem(NOM_KEY)}catch(_){}
+  if(saved)unlock(saved,true);
+  else if(typeof HUB_TOKEN==='string'&&HUB_TOKEN)hubUnlock();
 })();
 </script>
 </body>
