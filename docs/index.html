@@ -203,6 +203,14 @@
   .empty{padding:40px 20px;text-align:center;color:var(--ink-3);font-size:13.5px}
   .foot{font-size:12px;color:var(--ink-3);margin-top:30px;line-height:1.75;max-width:900px}
 
+  .nomlock{padding:22px 24px;max-width:560px}
+  .nominput{font-family:var(--sans);font-size:13px;padding:8px 11px;border-radius:8px;
+    border:1px solid var(--line-2);background:var(--surface);color:var(--ink);outline:none}
+  .nominput:focus-visible{border-color:var(--green);box-shadow:0 0 0 3px var(--green-soft)}
+  #nomTable{min-width:1100px}
+  #nomTable td.num{white-space:nowrap}
+  #nomTable a{color:var(--green)}
+
   @media (max-width:960px){.grid2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -217,7 +225,7 @@
     </div>
   </div>
   <nav class="jump">
-    <a href="#leads">Leads</a><a href="#market">Market</a><a href="#map-section">Map</a>
+    <a href="#leads">Leads</a><a href="#market">Market</a><a href="#map-section">Map</a><a href="#nominis">Nominis</a>
   </nav>
   <div class="status" id="status"><span>Loading…</span></div>
 </div></div>
@@ -316,6 +324,73 @@
     </div>
   </div>
   <div class="maprow"><div id="map"></div><div class="legend" id="legend" hidden></div></div>
+</div>
+
+<div class="sec" id="nominis">
+  <div><h2>Nominis transactions</h2>
+    <span class="note">Land registry mortgages and sales from the brokers' Nominis exports · password protected</span></div>
+  <span class="note" id="nomCount"></span>
+</div>
+
+<div class="panel nomlock" id="nomLock">
+  <form id="nomForm" autocomplete="off">
+    <p class="dh" style="margin:0 0 6px">Locked</p>
+    <p class="muted" style="margin:0 0 14px;font-size:13px">This section lists owners and lenders from the land registry. Enter the team password to open it.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <input type="password" id="nomPw" class="nominput" placeholder="Password" aria-label="Nominis password" style="min-width:240px">
+      <button type="submit" class="btn claim" id="nomGo">Unlock</button>
+    </div>
+    <p class="err" id="nomErr" hidden style="margin:10px 0 0;font-size:12.5px"></p>
+  </form>
+</div>
+
+<div id="nomBody" hidden>
+  <div class="stats" id="nomStats"></div>
+
+  <div class="filters">
+    <div class="fg"><label for="nType">Type</label><select id="nType">
+      <option value="__all__">All types</option><option value="Hypothèque">Hypothèque</option><option value="Vente">Vente</option></select></div>
+    <div class="fg"><label for="nCity">City</label><select id="nCity">
+      <option value="__all__">All cities</option></select></div>
+    <div class="fg"><label for="nBroker">Broker</label><select id="nBroker">
+      <option value="__all__">All brokers</option></select></div>
+    <div class="fg"><label for="nMin">Min. amount</label><select id="nMin">
+      <option value="0">Any</option><option value="1000000">$1M+</option><option value="2000000">$2M+</option>
+      <option value="3000000">$3M+</option><option value="5000000">$5M+</option><option value="10000000">$10M+</option></select></div>
+    <div class="fg"><label for="nRenew">Likely renewal</label><select id="nRenew">
+      <option value="all">Any</option><option value="soon">Next 12 months</option>
+      <option value="past">Already passed</option><option value="later">More than 12 months out</option></select></div>
+    <div class="fg" style="min-width:220px"><label for="nQ">Search</label>
+      <input id="nQ" class="nominput" type="search" placeholder="Address, company, lender, NEQ"></div>
+    <div class="fg"><label for="nSort">Sort by</label><select id="nSort">
+      <option value="renew">Renewal, soonest first</option><option value="date">Most recent</option>
+      <option value="amount">Largest amount</option></select></div>
+    <button class="reset" id="nReset">Reset filters</button>
+  </div>
+
+  <div class="panel">
+    <div class="tablewrap">
+      <table id="nomTable">
+        <thead><tr>
+          <th>Date</th><th>Type</th><th>Property</th><th>Amount</th>
+          <th>Lender</th><th>Borrower / buyer</th><th>Likely renewal</th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="empty" id="nomEmpty" hidden>No transactions match these filters.</div>
+    <div class="pager" id="nomPager">
+      <span class="info" id="nomInfo">—</span>
+      <div class="ctl">
+        <button class="btn" id="nomPrev">Previous</button>
+        <button class="btn" id="nomNext">Next</button>
+      </div>
+    </div>
+  </div>
+  <p class="foot" style="margin-top:14px">
+    Likely renewal is the registration date plus 5 years, the usual commercial term. The real term is in the deed, so confirm before calling.
+    Owner and representative names come from the public registry and must be verified before outreach.
+  </p>
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
@@ -957,6 +1032,184 @@ function drawLegend(){
     el.appendChild(d);
   });
 }
+</script>
+<script>
+/* ---- Nominis section ----------------------------------------------------
+   Land registry rows from the brokers' Nominis exports. They name owners,
+   so the data ships encrypted (nominis.enc, AES-GCM, key from the team
+   password via PBKDF2) and is only decrypted in the browser. The permit
+   leads above stay open; only this section asks for the password. */
+(function(){
+  const NOM_KEY='vacap.nominis.pw';
+  const PAGE=50;
+  let NOM=[],nomPage=0,nomOpen=new Set();
+
+  const $=id=>document.getElementById(id);
+  const b64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+
+  async function decrypt(pw){
+    const res=await fetch('nominis.enc?v='+Date.now());
+    if(!res.ok)throw new Error('nominis.enc returned HTTP '+res.status);
+    const box=await res.json();
+    const base=await crypto.subtle.importKey('raw',new TextEncoder().encode(pw),'PBKDF2',false,['deriveKey']);
+    const key=await crypto.subtle.deriveKey(
+      {name:'PBKDF2',salt:b64(box.salt),iterations:box.iter,hash:'SHA-256'},
+      base,{name:'AES-GCM',length:256},false,['decrypt']);
+    const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(box.iv)},key,b64(box.ct));
+    return JSON.parse(new TextDecoder().decode(plain));
+  }
+
+  /* Mortgages only. Sales carry no term, so they have no renewal date. */
+  function renewal(r){
+    if(r.type!=='Hypothèque'||!r.date)return null;
+    const d=new Date(r.date+'T00:00:00');
+    d.setFullYear(d.getFullYear()+5);
+    return d;
+  }
+  const TODAY=new Date();TODAY.setHours(0,0,0,0);
+  const YEAR=new Date(TODAY);YEAR.setFullYear(YEAR.getFullYear()+1);
+  function bucket(r){
+    const d=r._renew;
+    if(!d)return 'none';
+    if(d<TODAY)return 'past';
+    if(d<=YEAR)return 'soon';
+    return 'later';
+  }
+
+  async function unlock(pw,quiet){
+    const btn=$('nomGo'),err=$('nomErr');
+    btn.disabled=true;btn.textContent='Unlocking…';err.hidden=true;
+    try{
+      NOM=await decrypt(pw);
+    }catch(e){
+      btn.disabled=false;btn.textContent='Unlock';
+      try{sessionStorage.removeItem(NOM_KEY)}catch(_){}
+      if(!quiet){
+        err.textContent=(e&&e.name==='OperationError')?'Wrong password.':'Could not open the data: '+(e&&e.message||e);
+        err.hidden=false;
+      }
+      return;
+    }
+    try{sessionStorage.setItem(NOM_KEY,pw)}catch(_){}
+    NOM.forEach(r=>{r._renew=renewal(r);r._b=bucket(r);
+      r._q=[r.address,r.city,r.lender,r.borrower,r.seller,r.contact,r.neq,r.id].join(' ').toLowerCase()});
+    const cities=[...new Set(NOM.map(r=>r.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
+    const brokers=[...new Set(NOM.map(r=>r.broker).filter(Boolean))].sort();
+    fillSel('nCity',cities);fillSel('nBroker',brokers);
+    $('nomLock').hidden=true;$('nomBody').hidden=false;
+    draw();
+  }
+
+  function fillSel(id,vals){const s=$(id);
+    vals.forEach(v=>{const o=document.createElement('option');o.value=v;o.textContent=v;s.appendChild(o)})}
+
+  function short(n){
+    if(n==null)return '—';
+    return n>=1e9?'$'+(n/1e9).toFixed(2)+'B':n>=1e6?'$'+(n/1e6).toFixed(1)+'M':'$'+Math.round(n).toLocaleString();
+  }
+  function ym(d){return d?d.toLocaleDateString('en-CA',{month:'short',year:'numeric'}):'—'}
+
+  function filtered(){
+    const v=id=>$(id).value;
+    const type=v('nType'),city=v('nCity'),broker=v('nBroker'),min=+v('nMin'),ren=v('nRenew');
+    const q=v('nQ').trim().toLowerCase();
+    let rows=NOM.filter(r=>
+      (type==='__all__'||r.type===type)&&(city==='__all__'||r.city===city)&&
+      (broker==='__all__'||r.broker===broker)&&(r.amount||0)>=min&&
+      (ren==='all'||r._b===ren)&&(!q||r._q.includes(q)));
+    const sort=v('nSort');
+    const rank={soon:0,later:1,past:2,none:3};
+    const cmp={
+      date:(a,b)=>b.date.localeCompare(a.date),
+      amount:(a,b)=>(b.amount||0)-(a.amount||0),
+      /* upcoming renewals first, nearest at the top, then the ones that
+         already passed, most recent first, then sales */
+      renew:(a,b)=>rank[a._b]-rank[b._b]||
+        (a._b==='past'?(b._renew-a._renew):(a._renew&&b._renew?a._renew-b._renew:0))||
+        b.date.localeCompare(a.date)
+    };
+    return rows.sort(cmp[sort]||cmp.renew);
+  }
+
+  function draw(){
+    const rows=filtered();
+    const total=rows.reduce((s,r)=>s+(r.amount||0),0);
+    const soon=rows.filter(r=>r._b==='soon').length,past=rows.filter(r=>r._b==='past').length;
+    $('nomStats').innerHTML=`
+      <div class="stat"><p class="k">Transactions in view</p><p class="v">${rows.length}</p>
+        <p class="sub">of ${NOM.length} total</p></div>
+      <div class="stat"><p class="k">Amount registered</p><p class="v">${short(total)}</p>
+        <p class="sub">across transactions in view</p></div>
+      <div class="stat"><p class="k">Renewal in next 12 months</p><p class="v green">${soon}</p>
+        <p class="sub">mortgages, registration date + 5 years</p></div>
+      <div class="stat"><p class="k">Renewal already passed</p><p class="v rust">${past}</p>
+        <p class="sub">may have renewed or refinanced</p></div>`;
+    $('nomCount').textContent=rows.length+' transactions';
+
+    const max=Math.max(0,Math.ceil(rows.length/PAGE)-1);
+    if(nomPage>max)nomPage=max;
+    const start=nomPage*PAGE,slice=rows.slice(start,start+PAGE);
+    const tb=document.querySelector('#nomTable tbody');
+    tb.innerHTML='';
+    $('nomEmpty').hidden=rows.length>0;
+    slice.forEach(r=>{
+      const isOpen=nomOpen.has(r.id);
+      const chip=r._b==='soon'?'cls-construction':r._b==='past'?'cls-demolition_only':r._b==='later'?'cls-agreement':'';
+      tb.insertAdjacentHTML('beforeend',`
+        <tr class="lead ${isOpen?'open':''}" data-nid="${esc(r.id)}">
+          <td class="num muted">${esc(r.date)}</td>
+          <td><span class="cls ${r.type==='Vente'?'cls-transformation':'cls-application'}">${esc(r.type)}</span></td>
+          <td><div class="addr">${esc(r.address||'Address not listed')}</div>
+            <div class="meta">${esc(r.city||r.circ||'')}</div></td>
+          <td class="num">${r.amount!=null?money(r.amount):'—'}</td>
+          <td>${r.lender?esc(r.lender):'<span class="muted">—</span>'}</td>
+          <td>${esc(r.borrower||'—')}${r.contact?`<div class="meta">${esc(r.contact)}</div>`:''}</td>
+          <td>${r._renew?`<span class="cls ${chip}">${ym(r._renew)}</span>`:'<span class="muted">—</span>'}</td>
+        </tr>`);
+      if(isOpen)tb.insertAdjacentHTML('beforeend',`
+        <tr class="detail"><td colspan="7"><div class="detail-in" style="grid-template-columns:1fr 1fr">
+          <div><p class="dh">Registration</p>
+            <p class="verdict"><strong>No. ${esc(r.id)}</strong> · ${esc(r.circ||'')}${r.circ?' · ':''}${esc(r.type)} registered ${esc(r.date)}</p>
+            ${r.seller?`<p class="muted" style="margin:8px 0 0">Seller: ${esc(r.seller)}</p>`:''}
+            ${r.neq?`<p class="muted" style="margin:8px 0 0">NEQ: ${esc(r.neq)} · <a href="https://www.registreentreprises.gouv.qc.ca/" target="_blank" rel="noopener noreferrer">Look up in the REQ</a></p>`:''}
+          </div>
+          <div><p class="dh">Source</p>
+            <p class="muted" style="margin:0">${esc(r.file)} (${esc(r.broker)})</p>
+          </div>
+        </div></td></tr>`);
+    });
+    tb.querySelectorAll('tr.lead').forEach(row=>row.addEventListener('click',e=>{
+      if(e.target.closest('a'))return;
+      const id=row.dataset.nid;
+      nomOpen.has(id)?nomOpen.delete(id):nomOpen.add(id);
+      draw();
+    }));
+    $('nomInfo').textContent=rows.length?`Showing ${start+1}–${Math.min(start+PAGE,rows.length)} of ${rows.length}`:'Showing 0';
+    $('nomPrev').disabled=nomPage===0;
+    $('nomNext').disabled=(nomPage+1)*PAGE>=rows.length;
+    $('nomPager').hidden=rows.length===0;
+  }
+
+  $('nomForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    const pw=$('nomPw').value;
+    if(pw)unlock(pw,false);
+  });
+  ['nType','nCity','nBroker','nMin','nRenew','nSort'].forEach(id=>
+    $(id).addEventListener('change',()=>{nomPage=0;draw()}));
+  let qt=null;
+  $('nQ').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{nomPage=0;draw()},150)});
+  $('nReset').addEventListener('click',()=>{
+    ['nType','nCity','nBroker'].forEach(id=>$(id).value='__all__');
+    $('nMin').value='0';$('nRenew').value='all';$('nSort').value='renew';$('nQ').value='';
+    nomPage=0;draw();
+  });
+  $('nomPrev').addEventListener('click',()=>{if(nomPage>0){nomPage--;draw();$('nominis').scrollIntoView({block:'start'})}});
+  $('nomNext').addEventListener('click',()=>{nomPage++;draw();$('nominis').scrollIntoView({block:'start'})});
+
+  /* Same tab, same session: no need to type the password again. */
+  try{const saved=sessionStorage.getItem(NOM_KEY);if(saved)unlock(saved,true)}catch(_){}
+})();
 </script>
 </body>
 </html>
