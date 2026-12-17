@@ -211,6 +211,22 @@
   #nomTable td.num{white-space:nowrap}
   #nomTable a{color:var(--green)}
 
+  /* Main view switch. Nominis used to sit under the map at the bottom of the
+     page where nobody found it; it now gets its own tab next to the leads. */
+  .tabs{max-width:1600px;margin:0 auto;padding:0 clamp(16px,3vw,40px);display:flex;gap:6px}
+  .tab{font-family:var(--sans);font-size:14.5px;font-weight:600;color:var(--ink-3);
+    background:none;border:none;border-bottom:3px solid transparent;padding:10px 16px 11px;
+    cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:color .15s,border-color .15s}
+  .tab:hover{color:var(--ink)}
+  .tab.active{color:var(--green-2);border-bottom-color:var(--green)}
+  .tab .pill{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:20px;
+    background:var(--surface-2);border:1px solid var(--line-2);color:var(--ink-3)}
+  .tab.active .pill{background:var(--green-soft);border-color:rgba(15,122,67,.25);color:var(--green-2)}
+  .tab .new{font-size:10.5px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;
+    background:var(--green);color:#fff;padding:2px 7px;border-radius:20px}
+  .jump[hidden]{display:none}
+  #nomTable tr.lead.taken td{background:var(--surface-2)}
+
   @media (max-width:960px){.grid2{grid-template-columns:1fr}}
 </style>
 </head>
@@ -224,14 +240,20 @@
       <p>Construction activity, property timelines and financing signals</p>
     </div>
   </div>
-  <nav class="jump">
-    <a href="#leads">Leads</a><a href="#market">Market</a><a href="#map-section">Map</a><a href="#nominis">Nominis</a>
+  <nav class="jump" id="jump">
+    <a href="#leads">Leads</a><a href="#market">Market</a><a href="#map-section">Map</a>
   </nav>
   <div class="status" id="status"><span>Loading…</span></div>
-</div></div>
+</div>
+<nav class="tabs" role="tablist" aria-label="Sections">
+  <button class="tab active" role="tab" data-view="permits" aria-selected="true">Permit leads <span class="pill" id="tabPermits">…</span></button>
+  <button class="tab" role="tab" data-view="nominis" aria-selected="false">Nominis transactions <span class="pill" id="tabNominis">Locked</span><span class="new">New</span></button>
+</nav>
+</div>
 
 <div class="wrap">
 
+<div id="viewPermits">
 <div class="stats" id="stats"></div>
 
 <div class="filters">
@@ -325,7 +347,15 @@
   </div>
   <div class="maprow"><div id="map"></div><div class="legend" id="legend" hidden></div></div>
 </div>
+<p class="foot">
+  Sources: municipal open permit data published by each city. Coverage, fields and refresh cadence vary
+  by municipality. Classifications are assembled from public permit records; developer and contact
+  information should be verified before outreach.
+</p>
 
+</div>
+
+<div id="viewNominis" hidden>
 <div class="sec" id="nominis">
   <div><h2>Nominis transactions</h2>
     <span class="note">Land registry mortgages and sales from the brokers' Nominis exports · password protected</span></div>
@@ -362,6 +392,9 @@
       <option value="past">Already passed</option><option value="later">More than 12 months out</option></select></div>
     <div class="fg" style="min-width:220px"><label for="nQ">Search</label>
       <input id="nQ" class="nominput" type="search" placeholder="Address, company, lender, NEQ"></div>
+    <div class="fg"><label for="nClaim">Claimed</label><select id="nClaim">
+      <option value="all">All transactions</option><option value="open">Unclaimed only</option>
+      <option value="mine">Claimed by me</option><option value="taken">Claimed by anyone</option></select></div>
     <div class="fg"><label for="nSort">Sort by</label><select id="nSort">
       <option value="renew">Renewal, soonest first</option><option value="date">Most recent</option>
       <option value="amount">Largest amount</option></select></div>
@@ -373,7 +406,7 @@
       <table id="nomTable">
         <thead><tr>
           <th>Date</th><th>Type</th><th>Property</th><th>Amount</th>
-          <th>Lender</th><th>Borrower / buyer</th><th>Likely renewal</th>
+          <th>Lender</th><th>Borrower / buyer</th><th>Likely renewal</th><th style="width:250px"></th>
         </tr></thead>
         <tbody></tbody>
       </table>
@@ -393,13 +426,9 @@
   </p>
 </div>
 
-<div id="toast" role="status" aria-live="polite"></div>
+</div>
 
-<p class="foot">
-  Sources: municipal open permit data published by each city. Coverage, fields and refresh cadence vary
-  by municipality. Classifications are assembled from public permit records; developer and contact
-  information should be verified before outreach.
-</p>
+<div id="toast" role="status" aria-live="polite"></div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
@@ -479,7 +508,7 @@ async function fetchClaims(){
         contactedAt:c.contactedAt||null,expiresAt:c.expiresAt||null}]));
     claimsLive=true;
     saveClaims();
-    apply();
+    claimsChanged();
   }catch(err){
     console.warn('Claim list unavailable, showing only your own claims.',err);
   }
@@ -521,8 +550,9 @@ function claimPayload(l){
   };
 }
 
-async function claimLead(l,btn){
-  const id=l.id_permis;
+/* id and payload default to a permit lead; the Nominis tab passes its own
+   so both sections share one claim list in the Hub. */
+async function claimLead(l,btn,id=l.id_permis,payload=null){
   if(!HUB_TOKEN||claimed.has(id)||claiming.has(id))return;
   claiming.add(id);
   if(btn){btn.disabled=true;btn.textContent='Claiming…'}
@@ -532,7 +562,7 @@ async function claimLead(l,btn){
     res=await fetch(CLAIM_URL,{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({token:HUB_TOKEN,lead:claimPayload(l)})
+      body:JSON.stringify({token:HUB_TOKEN,lead:payload||claimPayload(l)})
     });
     data=await res.json().catch(()=>({}));
   }catch(err){
@@ -557,7 +587,7 @@ async function claimLead(l,btn){
       contactedAt:null,expiresAt:null});
     saveClaims();
     toast(`Already claimed by ${data.claimedBy||'another broker'}.`,true);
-    apply();
+    claimsChanged();
     return;
   }
   if(!res.ok){
@@ -571,11 +601,10 @@ async function claimLead(l,btn){
     contactedAt:data.contactedAt||null,expiresAt:data.expiresAt||null});
   saveClaims();
   toast(data.message||'Lead claimed.');
-  apply();
+  claimsChanged();
 }
 
-async function unclaimLead(l,btn){
-  const id=l.id_permis;
+async function unclaimLead(l,btn,id=l.id_permis){
   if(!HUB_TOKEN||claiming.has(id))return;
   claiming.add(id);
   if(btn){btn.disabled=true;btn.textContent='Releasing…'}
@@ -609,7 +638,7 @@ async function unclaimLead(l,btn){
       contactedAt:null,expiresAt:null});
     saveClaims();
     toast(`That lead belongs to ${data.claimedBy||'another broker'}.`,true);
-    apply();
+    claimsChanged();
     return;
   }
   if(!res.ok&&res.status!==404){
@@ -622,14 +651,14 @@ async function unclaimLead(l,btn){
   claimed.delete(id);
   saveClaims();
   toast(data.message||'Lead released.');
-  apply();
+  claimsChanged();
 }
 
 /* Marks a claim as worked so the Hub stops counting down on it. Contacting
    someone is a thing that happened, not a thing that unhappens, so there is
    no button to undo it: a broker who is done with the lead unclaims it. */
-async function contactedLead(l,btn){
-  const id=l.id_permis,held=claimed.get(id);
+async function contactedLead(l,btn,id=l.id_permis){
+  const held=claimed.get(id);
   if(!HUB_TOKEN||claiming.has(id))return;
   if(!held||!held.mine||held.contactedAt)return;
   claiming.add(id);
@@ -663,7 +692,7 @@ async function contactedLead(l,btn){
       contactedAt:null,expiresAt:null});
     saveClaims();
     toast(`That lead belongs to ${data.claimedBy||'another broker'}.`,true);
-    apply();
+    claimsChanged();
     return;
   }
   if(res.status===404){
@@ -671,7 +700,7 @@ async function contactedLead(l,btn){
     claimed.delete(id);
     saveClaims();
     toast('That claim has already been released. Claim it again to keep it.',true);
-    apply();
+    claimsChanged();
     return;
   }
   if(!res.ok){
@@ -684,11 +713,41 @@ async function contactedLead(l,btn){
     expiresAt:data.expiresAt||null});
   saveClaims();
   toast(data.message||'Marked contacted. This lead will not expire.');
-  apply();
+  claimsChanged();
 }
 
 /* Whole days left, rounded up: a deadline later today still reads as 1 day
    rather than as 0. */
+/* Claims are shared by the permit leads and the Nominis tab. */
+function claimsChanged(){
+  if(DATA)safely('leads redraw',apply);
+  if(typeof window.nomRedraw==='function')safely('nominis redraw',window.nomRedraw);
+}
+
+/* Action cell for a claimable row, same buttons on both tabs. */
+function claimCell(id){
+  const held=claimed.get(id);
+  let h='';
+  if(held&&held.mine){
+    const done=!!held.contactedAt,left=done?null:daysLeft(held.expiresAt);
+    h=`<span class="claimed${done?' held':''}" title="Claimed by you${claimsLive?'':' (on this device)'}">`+
+      `${done?'Claimed, contacted':'Claimed by you'}</span>`;
+    if(!done){
+      if(left!==null)h+=`<span class="expiry${left<=2?' soon':''}"
+         title="Releases automatically unless you mark it contacted">${
+           left<=0?'expires today':left+'d left'}</span>`;
+      h+=`<button class="btn contacted" data-contacted="${esc(id)}"
+         title="Stops this lead expiring">Mark contacted</button>`;
+    }
+    h+=`<button class="btn unclaim" data-unclaim="${esc(id)}" title="Give this lead back">Unclaim</button>`;
+  }else if(held){
+    h=`<span class="claimed other" title="Claimed by ${esc(held.by)}">Claimed by ${esc(held.by)}</span>`;
+  }else if(HUB_TOKEN){
+    h=`<button class="btn claim" data-claim="${esc(id)}">Claim</button>`;
+  }
+  return h;
+}
+
 function daysLeft(iso){
   if(!iso)return null;
   const t=Date.parse(iso);
@@ -712,6 +771,32 @@ function units(o){const n=parseFloat(o.nb_logements);return isNaN(n)?0:n}
 function mag(o){return Math.abs(units(o))}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
 
+/* ---- View switch: Permit leads | Nominis --------------------------------
+   #nominis (or a ?nominis= link) opens straight on the Nominis tab. */
+function showView(v,push){
+  const nom=v==='nominis';
+  document.getElementById('viewPermits').hidden=nom;
+  document.getElementById('viewNominis').hidden=!nom;
+  document.getElementById('jump').hidden=nom;
+  document.querySelectorAll('.tab').forEach(t=>{
+    const on=t.dataset.view===v;
+    t.classList.toggle('active',on);t.setAttribute('aria-selected',on);
+  });
+  if(push){
+    const u=location.pathname+location.search+(nom?'#nominis':'');
+    history.replaceState(null,'',u);
+  }
+  /* Leaflet and Chart.js measure their box once; a hidden tab gives them 0. */
+  if(!nom){
+    if(map)setTimeout(()=>map.invalidateSize(),0);
+    [cTrend,cSector,cCat].forEach(c=>c&&c.resize());
+  }
+  window.scrollTo({top:0});
+}
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>showView(t.dataset.view,true)));
+window.addEventListener('hashchange',()=>{if(location.hash==='#nominis')showView('nominis')});
+if(location.hash==='#nominis'||new URLSearchParams(location.search).has('nominis'))showView('nominis');
+
 Chart.defaults.font.family="'Inter',sans-serif";
 Chart.defaults.font.size=11;
 Chart.defaults.color=AXIS;
@@ -720,6 +805,7 @@ fetch('data.json?v='+Date.now())
   .then(r=>{if(!r.ok)throw new Error('data.json returned HTTP '+r.status);return r.json()})
   .then(d=>{
     DATA=d;
+    document.getElementById('tabPermits').textContent=(d.leads||[]).length;
     const fresh=d.city_freshness||{};
     document.getElementById('status').innerHTML=
       `<span><span class="dot"></span>Data through <b>${fmtDate(d.data_through)}</b></span>`+
@@ -1097,6 +1183,11 @@ function drawLegend(){
     const brokers=[...new Set(NOM.map(r=>r.broker).filter(Boolean))].sort();
     fillSel('nCity',cities);fillSel('nBroker',brokers);
     $('nomLock').hidden=true;$('nomBody').hidden=false;
+    $('tabNominis').textContent=NOM.length;
+    window.nomRedraw=draw;
+    /* ?nominis=<registration no.> from a claimed lead link */
+    const want=new URLSearchParams(location.search).get('nominis');
+    if(want&&NOM.some(r=>r.id===want)){$('nQ').value=want;nomOpen.add(want)}
     draw();
   }
 
@@ -1109,14 +1200,43 @@ function drawLegend(){
   }
   function ym(d){return d?d.toLocaleDateString('en-CA',{month:'short',year:'numeric'}):'—'}
 
+  /* Prefixed so a registration number can never collide with a permit id in
+     the Hub's shared claim list. */
+  const cid=r=>'nominis:'+r.id;
+  function nomPayload(r){
+    const bits=[r.type];
+    if(r.amount!=null)bits.push(money(r.amount));
+    bits.push(`registered ${r.date}`,`No. ${r.id}`);
+    if(r.lender)bits.push('lender '+r.lender);
+    if(r._renew)bits.push('likely renewal '+ym(r._renew));
+    return {
+      name:r.borrower||r.address||('Nominis '+r.id),
+      company:r.borrower||'',
+      phone:'',email:'',
+      address:[r.address,r.city].filter(Boolean).join(', '),
+      type:'Nominis '+r.type,
+      permitId:cid(r),
+      url:location.origin+location.pathname+'?nominis='+encodeURIComponent(r.id)+'#nominis',
+      notes:'Nominis · '+bits.join(' · ')+(r.contact?' · contact '+r.contact:'')
+    };
+  }
+
   function filtered(){
     const v=id=>$(id).value;
+    const claimView=v('nClaim');
+    const claimOk=r=>{
+      const h=claimed.get(cid(r));
+      if(claimView==='open')return !h;
+      if(claimView==='mine')return !!(h&&h.mine);
+      if(claimView==='taken')return !!h;
+      return true;
+    };
     const type=v('nType'),city=v('nCity'),broker=v('nBroker'),min=+v('nMin'),ren=v('nRenew');
     const q=v('nQ').trim().toLowerCase();
     let rows=NOM.filter(r=>
       (type==='__all__'||r.type===type)&&(city==='__all__'||r.city===city)&&
       (broker==='__all__'||r.broker===broker)&&(r.amount||0)>=min&&
-      (ren==='all'||r._b===ren)&&(!q||r._q.includes(q)));
+      (ren==='all'||r._b===ren)&&(!q||r._q.includes(q))&&claimOk(r));
     const sort=v('nSort');
     const rank={soon:0,later:1,past:2,none:3};
     const cmp={
@@ -1144,19 +1264,23 @@ function drawLegend(){
         <p class="sub">mortgages, registration date + 5 years</p></div>
       <div class="stat"><p class="k">Renewal already passed</p><p class="v rust">${past}</p>
         <p class="sub">may have renewed or refinanced</p></div>`;
-    $('nomCount').textContent=rows.length+' transactions';
+    const taken=rows.filter(r=>claimed.has(cid(r))).length;
+    $('nomCount').textContent=`${rows.length} transactions · ${rows.length-taken} unclaimed · ${taken} claimed`;
 
     const max=Math.max(0,Math.ceil(rows.length/PAGE)-1);
     if(nomPage>max)nomPage=max;
     const start=nomPage*PAGE,slice=rows.slice(start,start+PAGE);
     const tb=document.querySelector('#nomTable tbody');
+    const byCid=new Map();
     tb.innerHTML='';
     $('nomEmpty').hidden=rows.length>0;
     slice.forEach(r=>{
       const isOpen=nomOpen.has(r.id);
       const chip=r._b==='soon'?'cls-construction':r._b==='past'?'cls-demolition_only':r._b==='later'?'cls-agreement':'';
+      const held=claimed.get(cid(r));
+      byCid.set(cid(r),r);
       tb.insertAdjacentHTML('beforeend',`
-        <tr class="lead ${isOpen?'open':''}" data-nid="${esc(r.id)}">
+        <tr class="lead ${isOpen?'open':''} ${held&&!held.mine?'taken':''}" data-nid="${esc(r.id)}">
           <td class="num muted">${esc(r.date)}</td>
           <td><span class="cls ${r.type==='Vente'?'cls-transformation':'cls-application'}">${esc(r.type)}</span></td>
           <td><div class="addr">${esc(r.address||'Address not listed')}</div>
@@ -1165,9 +1289,10 @@ function drawLegend(){
           <td>${r.lender?esc(r.lender):'<span class="muted">—</span>'}</td>
           <td>${esc(r.borrower||'—')}${r.contact?`<div class="meta">${esc(r.contact)}</div>`:''}</td>
           <td>${r._renew?`<span class="cls ${chip}">${ym(r._renew)}</span>`:'<span class="muted">—</span>'}</td>
+          <td><div class="rowbtns">${claimCell(cid(r))}</div></td>
         </tr>`);
       if(isOpen)tb.insertAdjacentHTML('beforeend',`
-        <tr class="detail"><td colspan="7"><div class="detail-in" style="grid-template-columns:1fr 1fr">
+        <tr class="detail"><td colspan="8"><div class="detail-in" style="grid-template-columns:1fr 1fr">
           <div><p class="dh">Registration</p>
             <p class="verdict"><strong>No. ${esc(r.id)}</strong> · ${esc(r.circ||'')}${r.circ?' · ':''}${esc(r.type)} registered ${esc(r.date)}</p>
             ${r.seller?`<p class="muted" style="margin:8px 0 0">Seller: ${esc(r.seller)}</p>`:''}
@@ -1179,11 +1304,19 @@ function drawLegend(){
         </div></td></tr>`);
     });
     tb.querySelectorAll('tr.lead').forEach(row=>row.addEventListener('click',e=>{
-      if(e.target.closest('a'))return;
+      if(e.target.closest('a,.rowbtns'))return;
       const id=row.dataset.nid;
       nomOpen.has(id)?nomOpen.delete(id):nomOpen.add(id);
       draw();
     }));
+    const wire=(sel,attr,fn)=>tb.querySelectorAll(sel).forEach(b=>b.addEventListener('click',e=>{
+      e.stopPropagation();
+      const r=byCid.get(b.dataset[attr]);
+      if(r)fn(r,b);
+    }));
+    wire('.claim','claim',(r,b)=>claimLead(r,b,cid(r),nomPayload(r)));
+    wire('.unclaim','unclaim',(r,b)=>unclaimLead(r,b,cid(r)));
+    wire('.contacted','contacted',(r,b)=>contactedLead(r,b,cid(r)));
     $('nomInfo').textContent=rows.length?`Showing ${start+1}–${Math.min(start+PAGE,rows.length)} of ${rows.length}`:'Showing 0';
     $('nomPrev').disabled=nomPage===0;
     $('nomNext').disabled=(nomPage+1)*PAGE>=rows.length;
@@ -1195,13 +1328,13 @@ function drawLegend(){
     const pw=$('nomPw').value;
     if(pw)unlock(pw,false);
   });
-  ['nType','nCity','nBroker','nMin','nRenew','nSort'].forEach(id=>
+  ['nType','nCity','nBroker','nMin','nRenew','nClaim','nSort'].forEach(id=>
     $(id).addEventListener('change',()=>{nomPage=0;draw()}));
   let qt=null;
   $('nQ').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{nomPage=0;draw()},150)});
   $('nReset').addEventListener('click',()=>{
     ['nType','nCity','nBroker'].forEach(id=>$(id).value='__all__');
-    $('nMin').value='0';$('nRenew').value='all';$('nSort').value='renew';$('nQ').value='';
+    $('nMin').value='0';$('nRenew').value='all';$('nClaim').value='all';$('nSort').value='renew';$('nQ').value='';
     nomPage=0;draw();
   });
   $('nomPrev').addEventListener('click',()=>{if(nomPage>0){nomPage--;draw();$('nominis').scrollIntoView({block:'start'})}});
