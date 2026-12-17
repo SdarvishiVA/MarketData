@@ -382,8 +382,6 @@
       <option value="__all__">All types</option><option value="Hypothèque">Hypothèque</option><option value="Vente">Vente</option></select></div>
     <div class="fg"><label for="nCity">City</label><select id="nCity">
       <option value="__all__">All cities</option></select></div>
-    <div class="fg"><label for="nBroker">Broker</label><select id="nBroker">
-      <option value="__all__">All brokers</option></select></div>
     <div class="fg"><label for="nMin">Min. amount</label><select id="nMin">
       <option value="0">Any</option><option value="1000000">$1M+</option><option value="2000000">$2M+</option>
       <option value="3000000">$3M+</option><option value="5000000">$5M+</option><option value="10000000">$10M+</option></select></div>
@@ -1180,8 +1178,7 @@ function drawLegend(){
     NOM.forEach(r=>{r._renew=renewal(r);r._b=bucket(r);
       r._q=[r.address,r.city,r.lender,r.borrower,r.seller,r.contact,r.neq,r.id].join(' ').toLowerCase()});
     const cities=[...new Set(NOM.map(r=>r.city).filter(Boolean))].sort((a,b)=>a.localeCompare(b,'fr'));
-    const brokers=[...new Set(NOM.map(r=>r.broker).filter(Boolean))].sort();
-    fillSel('nCity',cities);fillSel('nBroker',brokers);
+    fillSel('nCity',cities);
     $('nomLock').hidden=true;$('nomBody').hidden=false;
     $('tabNominis').textContent=NOM.length;
     window.nomRedraw=draw;
@@ -1231,11 +1228,11 @@ function drawLegend(){
       if(claimView==='taken')return !!h;
       return true;
     };
-    const type=v('nType'),city=v('nCity'),broker=v('nBroker'),min=+v('nMin'),ren=v('nRenew');
+    const type=v('nType'),city=v('nCity'),min=+v('nMin'),ren=v('nRenew');
     const q=v('nQ').trim().toLowerCase();
     let rows=NOM.filter(r=>
       (type==='__all__'||r.type===type)&&(city==='__all__'||r.city===city)&&
-      (broker==='__all__'||r.broker===broker)&&(r.amount||0)>=min&&
+      (r.amount||0)>=min&&
       (ren==='all'||r._b===ren)&&(!q||r._q.includes(q))&&claimOk(r));
     const sort=v('nSort');
     const rank={soon:0,later:1,past:2,none:3};
@@ -1328,12 +1325,12 @@ function drawLegend(){
     const pw=$('nomPw').value;
     if(pw)unlock(pw,false);
   });
-  ['nType','nCity','nBroker','nMin','nRenew','nClaim','nSort'].forEach(id=>
+  ['nType','nCity','nMin','nRenew','nClaim','nSort'].forEach(id=>
     $(id).addEventListener('change',()=>{nomPage=0;draw()}));
   let qt=null;
   $('nQ').addEventListener('input',()=>{clearTimeout(qt);qt=setTimeout(()=>{nomPage=0;draw()},150)});
   $('nReset').addEventListener('click',()=>{
-    ['nType','nCity','nBroker'].forEach(id=>$(id).value='__all__');
+    ['nType','nCity'].forEach(id=>$(id).value='__all__');
     $('nMin').value='0';$('nRenew').value='all';$('nClaim').value='all';$('nSort').value='renew';$('nQ').value='';
     nomPage=0;draw();
   });
